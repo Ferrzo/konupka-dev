@@ -1,0 +1,28 @@
+# Project skills and workflows
+
+This is a repository reference for common tasks, not an automatically installed agent skill. Follow `AGENTS.md` for project-wide guidance.
+
+## Astro pages and components
+
+- Add routes under `src/pages/` and use `BaseLayout.astro` for shared document structure. Set a meaningful title and description for each page.
+- Use Astro frontmatter for server/build-time logic and component-scoped `<style>` blocks for local styling. Put genuinely shared styles in `src/styles/global.css`.
+- Preserve one descriptive page H1, semantic landmarks, keyboard access, and responsive light/dark styling. Keep browser scripts limited to interactions that need them.
+- The site uses server output with selective `export const prerender = true`; check whether a route is static or server-rendered before relying on request-specific data or headers.
+
+## Portfolio content and images
+
+- Add a Markdown entry in `src/content/portfolio/` following `src/content.config.ts`. Its filename becomes the project ID and route slug; `order` controls listing order.
+- Add the referenced `logoId` file to `src/assets/images/logos/`, using a format supported by the relevant image glob. Use `astro:assets` for source assets and provide appropriate alt text.
+- Check the portfolio listing and detail page. The homepage carousel is maintained separately in `src/components/Slide.astro`.
+
+## Metadata, sitemap, and public files
+
+- Shared SEO and social metadata are in `src/layouts/BaseLayout.astro`; site and sitemap settings are in `astro.config.mjs`. Keep canonical URLs, sitemap, `public/robots.txt`, and structured data aligned when changing the production domain.
+- The contact success page is intentionally `noindex` and filtered from the sitemap. Review generated HTML and sitemap after changes.
+- Files in `public/` are deployed at root-relative URLs. To enable the prepared CV section, set `showCvDownload` in `src/pages/index.astro` to `true`; replacing the PDF does not require changing the link if its filename stays the same.
+
+## Netlify and checks
+
+- The contact form is prerendered for Netlify form detection and posts to `/contact/success/`. Preserve its form name, hidden form-name field, and honeypot when modifying it. Test delivery and redirects on a deployed site.
+- Run `npm run build` before finishing code changes. Inspect the built site and use `npm run dev` or `npm run preview` for relevant visual and interaction checks when available. Report checks that could not be run.
+- Inspect deployed response headers and redirects separately from the build. Do not assume a static header rule also applies to every server-rendered response.

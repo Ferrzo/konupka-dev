@@ -4,6 +4,9 @@ import Article from "../components/Article.astro";
 import { Image } from "astro:assets";
 import hikeImage from "/src/assets/images/hike_image.svg";
 import Slide from "../components/Slide.astro";
+
+// Set to true when the CV download should appear on the homepage.
+const showCvDownload = false;
 ---
 
 <BaseLayout title="Jaromir Konupka | Frontend Developer">
@@ -31,6 +34,12 @@ import Slide from "../components/Slide.astro";
 
     <p>Feel free to contact me.</p>
   </Article>
+  {showCvDownload && (
+    <Article id="cv" title="Curriculum Vitae">
+      <p>Download my CV for an overview of my experience and skills.</p>
+      <a href="/konupka.pdf" download class="btn-primary">Download CV (PDF) ↓</a>
+    </Article>
+  )}
   <Article id="skills" title="Skills">
     <div class="skills-grid">
       <div class="skill-item">
