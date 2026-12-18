@@ -81,7 +81,7 @@ const projectsWithLogos = await Promise.all(
 
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     gap: 1.5rem;
     padding: 1rem 0 3rem;
   }
@@ -96,7 +96,7 @@ const projectsWithLogos = await Promise.all(
     overflow: hidden;
     text-decoration: none;
     color: inherit;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s, border-color 0.3s, color 0.3s;
   }
 
   .project-card:hover {

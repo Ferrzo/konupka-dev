@@ -1,17 +1,22 @@
 ---
 const currentPath = Astro.url.pathname;
+const isPortfolio = currentPath === '/portfolio' || currentPath.startsWith('/portfolio/');
+const isContact = currentPath === '/contact' || currentPath.startsWith('/contact/');
 ---
 
 <nav aria-label="Main navigation">
-  <a class="header-link" href="/" class:list={[{ active: currentPath === '/' }]}>About</a>
-  <a class="header-link" href="/portfolio/" class:list={[{ active: currentPath.startsWith('/portfolio') }]}>Portfolio</a>
-  <a class="header-link" href="/contact/" class:list={[{ active: currentPath.startsWith('/contact') }]}>Contact</a>
+  <a class="header-link" href="/" class:list={[{ active: currentPath === '/' }]} aria-current={currentPath === '/' ? 'page' : undefined}>About</a>
+  <a class="header-link" href="/portfolio/" class:list={[{ active: isPortfolio }]} aria-current={currentPath === '/portfolio/' ? 'page' : undefined}>Portfolio</a>
+  <a class="header-link" href="/contact/" class:list={[{ active: isContact }]} aria-current={currentPath === '/contact/' ? 'page' : undefined}>Contact</a>
 </nav>
 
 <style>
   nav {
     display: flex;
     gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 12px;
+    background: #1e293b;
   }
 
   a {
@@ -23,22 +28,17 @@ const currentPath = Astro.url.pathname;
     font-size: 0.95rem;
     padding: 0.4rem 0.8rem;
     border-radius: 8px;
-    color: var(--color);
+    color: #fff;
     transition: background 0.2s ease, color 0.2s ease;
   }
 
   .header-link:hover {
-    background: rgba(99, 102, 241, 0.1);
-    color: var(--primary-color);
+    background: #475569;
+    color: #fff;
   }
 
   .header-link.active {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.22);
-  }
-
-  :global(.dark) .header-link.active {
-    color: var(--primary-light);
-    background: rgba(99, 102, 241, 0.2);
+    color: #1e293b;
+    background: #fff;
   }
 </style>

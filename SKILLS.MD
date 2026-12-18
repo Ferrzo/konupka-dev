@@ -13,7 +13,7 @@ This is a repository reference for common tasks, not an automatically installed 
 
 - Add a Markdown entry in `src/content/portfolio/` following `src/content.config.ts`. Its filename becomes the project ID and route slug; `order` controls listing order.
 - Add the referenced `logoId` file to `src/assets/images/logos/`, using a format supported by the relevant image glob. Use `astro:assets` for source assets and provide appropriate alt text.
-- Check the portfolio listing and detail page. The homepage carousel is maintained separately in `src/components/Slide.astro`.
+- Check the portfolio listing, detail page and homepage. The homepage project strip and featured cards use the same collection, ordered by `order`.
 
 ## Metadata, sitemap, and public files
 

@@ -11,16 +11,26 @@ interface Props {
 
 const {
   title = "Jaromir Konupka | Frontend Developer",
-  description = "Jaromír Konůpka is a freelance frontend developer building responsive web and mobile apps with Angular and modern web technologies.",
+  description = "Jaromír Konůpka is a frontend developer building responsive web and mobile apps with Angular and modern web technologies.",
   noindex = false,
 } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL('/social-card.png', Astro.site);
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      (() => {
+        let savedTheme;
+        try { savedTheme = localStorage.getItem('theme'); } catch { /* Storage is optional. */ }
+        const isDark = savedTheme === 'dark' ||
+          (savedTheme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', isDark);
+      })();
+    </script>
     <title>{title}</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="canonical" href={canonicalUrl} />
@@ -60,16 +70,18 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content="https://konupka.dev/imageofme.jpeg" />
-    <meta property="og:image:alt" content="Jaromír Konůpka photo" />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Jaromír Konůpka — Angular and frontend developer" />
     <meta property="og:site_name" content="Jaromir Konupka" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://konupka.dev/imageofme.jpeg" />
-    <meta name="twitter:image:alt" content="Jaromír Konůpka photo" />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content="Jaromír Konůpka — Angular and frontend developer" />
     <meta name="twitter:creator" content="@ferrzo" />
 
     <!-- Structured Data -->
@@ -90,11 +102,6 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
         "url": "https://konupka.dev/",
         "image": "https://konupka.dev/imageofme.jpeg",
         "jobTitle": "Frontend Developer",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Actum Digital",
-          "url": "https://www.actumdigital.com/"
-        },
         "sameAs": [
           "https://www.facebook.com/jaromirkonupka/",
           "https://www.linkedin.com/in/jaromirkonupka/",
@@ -108,8 +115,9 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <Header />
-    <main class="container">
+    <main id="main-content" class="container" tabindex="-1">
       <slot />
     </main>
     <Footer />
