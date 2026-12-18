@@ -24,5 +24,5 @@ This is a repository reference for common tasks, not an automatically installed 
 ## Netlify and checks
 
 - The contact form is prerendered for Netlify form detection and posts to `/contact/success/`. Preserve its form name, hidden form-name field, and honeypot when modifying it. Test delivery and redirects on a deployed site.
-- Run `npm run build` before finishing code changes. Inspect the built site and use `npm run dev` or `npm run preview` for relevant visual and interaction checks when available. Report checks that could not be run.
+- Run `npm run build` before finishing code changes, followed by `npm run test:build` to check generated static pages, internal links, sitemap and form markup. These checks do not cover the server-rendered homepage or hosted form delivery. Use `npm run dev` or `npm run preview` for relevant visual and interaction checks when available. Report checks that could not be run.
 - Inspect deployed response headers and redirects separately from the build. Do not assume a static header rule also applies to every server-rendered response.

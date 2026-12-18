@@ -23,8 +23,8 @@ Personal portfolio website built with Astro, showcasing my work as a frontend de
 
 ### Prerequisites
 
-- Node.js (v18 or higher)
-- npm or yarn
+- Node.js (v22 or higher)
+- npm
 
 ### Installation
 
@@ -55,6 +55,7 @@ All commands are run from the root of the project:
 | `npm install`             | Installs dependencies                            |
 | `npm run dev`             | Starts local dev server at `localhost:4321`      |
 | `npm run build`           | Build your production site to `./dist/`          |
+| `npm run test:build`      | Check generated pages and sitemap after a build  |
 | `npm run preview`         | Preview your build locally, before deploying     |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 
