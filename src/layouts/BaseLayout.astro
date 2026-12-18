@@ -36,23 +36,7 @@ const socialImage = new URL('/social-card.png', Astro.site);
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-
+    <link rel="preload" href="/fonts/rock-salt-latin.woff2" as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={globalStyles}></style>
 
     <meta name="description" content={description} />

@@ -32,7 +32,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <li><strong>Email address</strong> — to respond to your enquiry.</li>
           <li><strong>Message content</strong> — the text of your enquiry.</li>
         </ul>
-        <p>No additional data (e.g. IP address, cookies) is collected through the contact form itself.</p>
+        <p>
+          The hosting and form provider may also process technical data, such as your IP address,
+          when handling requests and form submissions.
+        </p>
       </div>
 
       <div class="gdpr-block">
@@ -57,8 +60,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <h2>5. Third-Party Processors</h2>
         <p>
           Form submissions are processed by <strong>Netlify, Inc.</strong> (form hosting provider).
-          Netlify may temporarily store submitted data on its servers. Netlify is GDPR-compliant and
-          processes data under a Data Processing Agreement. For more information, see the
+          Netlify may store and process submitted data on its servers. For more information, see the
           <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener noreferrer">Netlify Privacy Policy</a>.
         </p>
       </div>
@@ -87,7 +89,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           This policy may be updated from time to time. The date of the last revision is shown below.
           Continued use of the contact form after any changes constitutes acceptance of the updated policy.
         </p>
-        <p class="last-updated">Last updated: <time datetime="2026-03-18">18 March 2026</time></p>
+        <p class="last-updated">Last updated: <time datetime="2026-12-18">18 December 2026</time></p>
       </div>
 
       <div class="back-link-wrap">
@@ -110,7 +112,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   .subtitle {
     font-size: 1.1rem;
-    color: rgba(255, 255, 255, 0.82);
+    color: #fff;
     margin: 0;
   }
 
@@ -129,6 +131,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     border: none;
     backdrop-filter: none;
     transform: none;
+    padding-left: 0;
+    padding-right: 0;
   }
 
   .gdpr-section:hover {
@@ -172,19 +176,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .gdpr-block a {
-    color: var(--primary-color);
+    color: var(--accent-text);
     text-decoration: underline;
     text-underline-offset: 2px;
   }
 
   .gdpr-block a:hover {
-    color: var(--primary-dark);
+    color: var(--accent-text);
   }
 
   .last-updated {
     font-size: 0.875rem;
     color: var(--color-secondary);
-    opacity: 0.7;
   }
 
   .back-link-wrap {
@@ -198,13 +201,28 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     gap: 0.4rem;
     font-weight: 600;
     font-size: 0.95rem;
-    color: var(--primary-color);
+    color: var(--accent-text);
     text-decoration: none;
     transition: color 0.2s ease;
   }
 
   .back-link:hover {
-    color: var(--primary-dark);
+    color: var(--accent-text);
+  }
+
+  :global(.dark) .gdpr-card {
+    background: var(--surface-color-dark);
+    border-color: var(--border-color-dark);
+  }
+
+  :global(.dark) .gdpr-block h2 {
+    color: var(--color-dark);
+  }
+
+  :global(.dark) .gdpr-block p,
+  :global(.dark) .gdpr-block ul,
+  :global(.dark) .last-updated {
+    color: var(--color-secondary-dark);
   }
 
   @media (max-width: 640px) {

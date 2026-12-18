@@ -55,86 +55,86 @@ const showCvDownload = false;
   <Article id="skills" title="Skills">
     <div class="skills-grid">
       <div class="skill-item">
-        <Image
+        <img
           width={60}
           height={60}
           class="skill-icon"
           alt="logo of angular"
           loading="eager"
           decoding="async"
-          src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg"
+          src="/skills/angular.svg"
         />
         <span class="skill-name">Angular</span>
       </div>
       <div class="skill-item">
-        <Image
+        <img
           width={60}
           height={60}
           class="skill-icon"
           alt="logo of typescript"
           loading="eager"
           decoding="async"
-          src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
+          src="/skills/typescript.svg"
         />
         <span class="skill-name">TypeScript</span>
       </div>
       <div class="skill-item">
-        <Image
+        <img
           width={60}
           height={60}
           class="skill-icon"
           alt="logo of css"
           loading="eager"
           decoding="async"
-          src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg"
+          src="/skills/css3.svg"
         />
         <span class="skill-name">CSS3</span>
       </div>
       <div class="skill-item">
-        <Image
+        <img
           width={60}
           height={60}
           class="skill-icon"
           alt="logo of html"
           loading="eager"
           decoding="async"
-          src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
+          src="/skills/html5.svg"
         />
         <span class="skill-name">HTML5</span>
       </div>
       <div class="skill-item">
-        <Image
+        <img
           width={60}
           height={60}
           class="skill-icon"
           alt="logo of ngrx"
           loading="eager"
           decoding="async"
-          src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ngrx/ngrx-original.svg"
+          src="/skills/ngrx.svg"
         />
         <span class="skill-name">NgRx</span>
       </div>
       <div class="skill-item">
-        <Image
+        <img
           width={60}
           height={60}
           class="skill-icon"
           alt="logo of ionic"
           loading="eager"
           decoding="async"
-          src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ionic/ionic-original.svg"
+          src="/skills/ionic.svg"
         />
         <span class="skill-name">Ionic</span>
       </div>
       <div class="skill-item">
-        <Image
+        <img
           width={60}
           height={60}
           class="skill-icon"
           alt="logo of git"
           loading="eager"
           decoding="async"
-          src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
+          src="/skills/git.svg"
         />
         <span class="skill-name">Git</span>
       </div>
@@ -196,7 +196,7 @@ const showCvDownload = false;
     }
 
     .intro-text strong {
-      color: var(--primary-color);
+      color: var(--accent-text);
       font-weight: 700;
     }
 
@@ -267,7 +267,7 @@ const showCvDownload = false;
     }
 
     :global(.dark) .intro-text strong {
-      color: var(--primary-light);
+      color: var(--accent-text);
     }
 
     :global(.dark) .profile-image {
@@ -318,7 +318,7 @@ const showCvDownload = false;
     .btn-primary {
       display: inline-block;
       padding: 0.75rem 2rem;
-      background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+      background: linear-gradient(135deg, var(--primary-dark), #3730a3);
       color: #fff;
       font-weight: 600;
       font-size: 1rem;
@@ -331,7 +331,7 @@ const showCvDownload = false;
     .btn-primary:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-lg);
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+      background: linear-gradient(135deg, #3730a3, var(--primary-dark));
     }
   </style>
 </BaseLayout>

@@ -23,7 +23,7 @@ Personal portfolio website built with Astro, showcasing my work as a frontend de
 
 ### Prerequisites
 
-- Node.js (v22 or higher)
+- Node.js (v22.23.4 or higher)
 - npm
 
 ### Installation
@@ -46,6 +46,8 @@ npm run dev
 
 The site will be available at `http://localhost:4321`
 
+For isolated browser checks, install Playwright's Chromium once with `npx playwright install chromium`, then run `npm run test:e2e`. Playwright starts a local server if one is not already running and uses a separate headless browser profile.
+
 ## 🧞 Commands
 
 All commands are run from the root of the project:
@@ -56,6 +58,8 @@ All commands are run from the root of the project:
 | `npm run dev`             | Starts local dev server at `localhost:4321`      |
 | `npm run build`           | Build your production site to `./dist/`          |
 | `npm run test:build`      | Check generated pages and sitemap after a build  |
+| `npm run test:site`       | Check the homepage on a running local server     |
+| `npm run test:e2e`        | Run isolated Playwright browser checks           |
 | `npm run preview`         | Preview your build locally, before deploying     |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 

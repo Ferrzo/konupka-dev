@@ -5,7 +5,7 @@ logoId: booktickets-logo.svg
 role: Frontend Developer
 year: "2020 – 2021"
 technologies: ["Angular", "TypeScript", "PWA", "HTML5", "CSS3"]
-url: https://www.booktickets.cz
+url: https://www.book-tickets.cz/
 excerpt: Built a Progressive Web App for on-site ticket validation, featuring a semi-synchronised offline mode for reliable operation in low-connectivity environments.
 order: 6
 logoNeedsBackground: true

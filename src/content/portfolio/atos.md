@@ -5,7 +5,7 @@ logoId: atos-logo.svg
 role: Frontend Developer
 year: "2019 – 2020"
 technologies: ["Angular", "Ionic", "TypeScript", "Swift", "Git", "Agile/Scrum"]
-url: https://atos.net/cs/ceska-republika
+url: https://www.atos.ai/cz-cs
 excerpt: Delivered cross-platform enterprise applications for major German clients including Osram and Volkswagen, working within Atos's international delivery teams.
 order: 7
 logoNeedsBackground: true

@@ -4,7 +4,7 @@ This repository is Jaromír Konůpka's personal portfolio. Keep changes consiste
 
 ## Stack and structure
 
-- Astro 7 with TypeScript in strict mode, Astro components, Markdown content collections, and plain CSS. The Node requirement in `package.json` is 22 or newer; use npm and the committed lockfile.
+- Astro 7 with TypeScript in strict mode, Astro components, Markdown content collections, and plain CSS. The Node requirement in `package.json` is 22.23.4 or newer; Netlify is configured to build with Node 24. Use npm and the committed lockfile.
 - `src/pages/` defines routes; `src/layouts/BaseLayout.astro` supplies shared metadata, header, and footer; `src/components/` contains reusable components. Shared styling lives in `src/styles/global.css`, with component styles alongside markup.
 - Portfolio entries live in `src/content/portfolio/` and are validated by `src/content.config.ts`. Their logos live in `src/assets/images/logos/` and are processed with `astro:assets`.
 - `public/` contains files served at the site root without Astro asset processing. The CV is `public/konupka.pdf`; its homepage section is disabled by the `showCvDownload` flag in `src/pages/index.astro`. A file in `public/` is accessible by URL even when no link is shown.
@@ -21,5 +21,6 @@ This repository is Jaromír Konůpka's personal portfolio. Keep changes consiste
 ## Validation
 
 - Install dependencies with `npm ci` when needed. Use `npm run dev` for local work and `npm run build` for Astro diagnostics and a production build. Netlify's configured build command is `astro build`, which does not include `astro check`.
+- For isolated browser checks, run `npx playwright install chromium` once and use `npm run test:e2e`; Playwright can start a local server and does not use the user's browser profile.
 - Test affected pages and interactions at desktop and mobile widths, including both themes where relevant. Check generated metadata and sitemap when changing SEO or routes. A local build alone does not verify deployed redirects, HTTP headers, image processing, or form delivery.
 - See `SKILLS.MD` for task-specific workflows and `IMPROVEMENTS.md` for the existing review and follow-up ideas.
