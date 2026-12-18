@@ -9,7 +9,7 @@ export default defineConfig({
   adapter: netlify(),
   site: 'https://konupka.dev',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/contact/success/') })],
   image: {
     domains: ['cdn.jsdelivr.net']
   }

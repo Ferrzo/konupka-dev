@@ -6,21 +6,25 @@ import globalStyles from "../styles/global.css?inline";
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
   title = "Jaromir Konupka | Frontend Developer",
   description = "Jaromír Konůpka is a freelance frontend developer building responsive web and mobile apps with Angular and modern web technologies.",
+  noindex = false,
 } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
+    <meta charset="utf-8" />
     <title>{title}</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="canonical" href={Astro.url.href} />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,21 +45,21 @@ const {
 
     <style is:inline set:html={globalStyles}></style>
 
-    <meta charset="utf-8" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta
       name="keywords"
       content="web developer, portfolio, blog, web development, web design, front-end developer, angular developer"
     />
     <meta name="author" content="Jaromír Konůpka" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content="{Astro.generator}" />
+    <meta name="generator" content={Astro.generator} />
 
     <!-- Open Graph (Facebook, LinkedIn, etc.) -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={Astro.url.href} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content="https://konupka.dev/imageofme.jpeg" />
     <meta property="og:image:alt" content="Jaromír Konůpka photo" />
     <meta property="og:site_name" content="Jaromir Konupka" />
@@ -105,9 +109,9 @@ const {
   </head>
   <body>
     <Header />
-    <div class="container">
+    <main class="container">
       <slot />
-    </div>
+    </main>
     <Footer />
   </body>
 </html>
