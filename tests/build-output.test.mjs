@@ -45,6 +45,18 @@ test('local links in prerendered pages resolve to published files or routes', ()
   }
 });
 
+test('prerendered pages share a published stylesheet', () => {
+  const stylesheets = pages.map((page) => {
+    const html = readOutput(page);
+    return new Set([...html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="(\/_astro\/[^"]+\.css)"/gi)].map((match) => match[1]));
+  });
+  const shared = [...stylesheets[0]].filter((path) => stylesheets.every((set) => set.has(path)));
+  assert.ok(shared.length > 0, 'Expected a common stylesheet across prerendered pages');
+  for (const path of shared) {
+    assert.ok(existsSync(new URL(`.${path}`, output)), `Missing shared stylesheet ${path}`);
+  }
+});
+
 test('sitemap lists public pages but not the contact confirmation', () => {
   const sitemap = readOutput('sitemap-0.xml');
   assert.ok(sitemap.includes('<loc>https://konupka.dev/</loc>'), 'homepage missing');

@@ -24,6 +24,7 @@
     "typescript": "^5.4.5"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1"
   }
 }

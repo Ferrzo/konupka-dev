@@ -47,6 +47,23 @@ test('theme preference persists after navigation and reload', async ({ page }) =
   await expect(page.getByRole('button', { name: 'Dark theme' })).toHaveAttribute('aria-pressed', 'true');
 });
 
+test('homepage and portfolio images load', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const route of ['/', '/portfolio/', '/portfolio/kardef-group/']) {
+    await page.goto(route);
+    const images = page.locator('main img');
+    const count = await images.count();
+    expect(count, `${route} has no images`).toBeGreaterThan(0);
+    for (let index = 0; index < count; index++) {
+      const image = images.nth(index);
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0), {
+        message: `${route}: image ${index + 1} failed to load`,
+      }).toBe(true);
+    }
+  }
+});
+
 test('keyboard users can skip navigation and reach the contact form', async ({ page }) => {
   await page.goto('/contact/');
   await page.keyboard.press('Tab');
