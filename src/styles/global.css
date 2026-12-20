@@ -1,14 +1,23 @@
+@font-face {
+  font-family: "Rock Salt";
+  src: url("/fonts/rock-salt-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   /* Modern Color Palette */
   --primary-color: #6366f1;
   --primary-light: #818cf8;
   --primary-dark: #4f46e5;
+  --accent-text: #3730a3;
   --accent-color: #f59e0b;
   --accent-light: #fbbf24;
   
   /* Light Theme */
   --background-color: #f8fafc;
-  --background-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --background-gradient: linear-gradient(135deg, #4f58bc 0%, #643887 100%);
   --surface-color: #e6e6e6;
   --surface-hover: #ebebeb;
   --color: #1e293b;
@@ -54,22 +63,35 @@ body {
   box-sizing: border-box;
 }
 
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 1rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: #1e293b;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 h1 {
   margin: 1rem 0;
-  font-size: 3rem;
+  font-size: clamp(2rem, 6vw, 3rem);
   font-weight: 800;
-  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--color);
   line-height: 1.2;
 }
 
 .page-header h1 {
-  background: linear-gradient(135deg, #fff 0%, var(--accent-color) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #fff;
+}
+
+.dark h1 {
+  color: var(--color-dark);
 }
 
 h2 {
@@ -95,12 +117,11 @@ h2::after {
 section {
   background: var(--surface-color);
   border-radius: 24px;
-  padding: 2.5rem;
+  padding: clamp(1.25rem, 5vw, 2.5rem);
   margin: 2rem 0;
   box-shadow: var(--shadow-lg);
   border: 1px solid rgba(99, 102, 241, 0.18);
-  backdrop-filter: blur(10px);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
 }
 
 section:hover {
@@ -109,133 +130,12 @@ section:hover {
   background: var(--surface-hover);
 }
 
-a.header-link {
-  color: var(--color);
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-a.header-link:hover {
-  color: var(--primary-color);
-}
-
-.dark a.header-link {
-  color: var(--color-dark);
-}
-
-.dark a.header-link:hover {
-  color: var(--primary-light);
-}
-
-.dark .title a {
-  background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
 .title a {
-  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* nav styles */
-.hamburger {
-  padding-right: 20px;
-  cursor: pointer;
-  transition: transform 0.3s ease;
-}
-
-.hamburger:hover {
-  transform: scale(1.1);
-}
-
-.hamburger .line {
-  display: block;
-  width: 40px;
-  height: 5px;
-  margin-bottom: 10px;
-  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
-  border-radius: 10px;
-  transition: all 0.3s ease;
-}
-
-.nav-links {
-  width: 100%;
-  top: 5rem;
-  left: 48px;
-  background: var(--surface-color);
-  backdrop-filter: blur(10px);
-  border-radius: 16px;
-  box-shadow: var(--shadow-lg);
-  display: none;
-  margin: 0;
-  overflow: hidden;
+  color: #fff;
 }
 
 .center {
   text-align: center;
-}
-
-.nav-links a {
-  display: block;
-  text-align: center;
-  padding: 1rem 0;
-  text-decoration: none;
-  font-size: 1.1rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--color);
-  transition: all 0.3s ease;
-  position: relative;
-}
-
-.nav-links a::before {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%) scaleX(0);
-  width: 80%;
-  height: 3px;
-  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
-  transition: transform 0.3s ease;
-}
-
-.nav-links a:hover,
-.nav-links a:focus {
-  color: var(--primary-color);
-}
-
-.nav-links a:hover::before {
-  transform: translateX(-50%) scaleX(1);
-}
-
-.expanded {
-  display: unset;
-}
-
-@media screen and (min-width: 636px) {
-  .nav-links {
-    margin-left: 5em;
-    display: block;
-    position: static;
-    width: auto;
-    background: none;
-    box-shadow: none;
-  }
-
-  .nav-links a {
-    display: inline-block;
-    padding: 15px 20px;
-  }
-
-  .hamburger {
-    display: none;
-  }
 }
 
 .icon-button {
@@ -248,7 +148,7 @@ a.header-link:hover {
   border-radius: 50%;
   border: 2px solid rgba(99, 102, 241, 0.35);
   background: var(--surface-color);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s, border-color 0.3s;
   box-shadow: var(--shadow-md);
 }
 
@@ -295,6 +195,7 @@ a.header-link:hover {
 html.dark {
   background: var(--background-gradient-dark);
   color: var(--color-dark);
+  --accent-text: #c7d2fe;
 }
 
 .dark section {
@@ -310,18 +211,6 @@ html.dark {
 
 .dark h2 {
   color: var(--color-dark);
-}
-
-.dark .nav-links {
-  background: var(--surface-color-dark);
-}
-
-.dark .nav-links a {
-  color: var(--color-dark);
-}
-
-.dark .nav-links a:hover {
-  color: var(--primary-light);
 }
 
 .dark .icon-button {
@@ -396,4 +285,21 @@ p {
 
 .dark p {
   color: var(--color-secondary-dark);
+}
+
+/* A two-color ring remains visible on both light and dark surfaces. */
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #1e293b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

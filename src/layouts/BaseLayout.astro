@@ -1,50 +1,96 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import globalStyles from "../styles/global.css?inline";
+import "../styles/global.css";
 
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  pageType?: "WebPage" | "ProfilePage" | "CollectionPage" | "ContactPage";
 }
 
 const {
   title = "Jaromir Konupka | Frontend Developer",
-  description = "Jaromír Konůpka is a freelance frontend developer building responsive web and mobile apps with Angular and modern web technologies.",
+  description = "Jaromír Konůpka is a frontend developer building responsive web and mobile apps with Angular and modern web technologies.",
   noindex = false,
+  pageType = "WebPage",
 } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const homeUrl = new URL("/", Astro.site);
+const siteName = "Jaromir Konupka";
+const socialImage = new URL("/social-card.png", homeUrl);
+const socialImageAlt = "Jaromír Konůpka — Angular & Frontend Developer, konupka.dev";
+
+const websiteId = new URL("#website", homeUrl).href;
+const personId = new URL("#person", homeUrl).href;
+const pageId = new URL("#webpage", canonicalUrl).href;
+const isProfile = pageType === "ProfilePage";
+const page = {
+  "@type": pageType,
+  "@id": pageId,
+  url: canonicalUrl.href,
+  name: title,
+  description,
+  inLanguage: "en",
+  isPartOf: { "@id": websiteId },
+  ...(isProfile && { mainEntity: { "@id": personId } }),
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": isProfile
+    ? [
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        url: homeUrl.href,
+        name: siteName,
+      },
+      page,
+      {
+        "@type": "Person",
+        "@id": personId,
+        name: "Jaromír Konůpka",
+        url: homeUrl.href,
+        image: new URL("/imageofme.jpeg", homeUrl).href,
+        jobTitle: "Frontend Developer",
+        worksFor: {
+          "@type": "Organization",
+          name: "Actum Digital",
+          url: "https://www.actumdigital.com/",
+        },
+        sameAs: [
+          "https://www.linkedin.com/in/jaromirkonupka/",
+          "https://github.com/ferrzo",
+        ],
+        mainEntityOfPage: { "@id": pageId },
+      },
+    ]
+    : [page],
+};
+const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      (() => {
+        let savedTheme;
+        try { savedTheme = localStorage.getItem('theme'); } catch { /* Storage is optional. */ }
+        const isDark = savedTheme === 'dark' ||
+          (savedTheme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', isDark);
+      })();
+    </script>
     <title>{title}</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-
-    <style is:inline set:html={globalStyles}></style>
-
+    <link rel="preload" href="/fonts/rock-salt-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta
@@ -60,56 +106,27 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content="https://konupka.dev/imageofme.jpeg" />
-    <meta property="og:image:alt" content="Jaromír Konůpka photo" />
-    <meta property="og:site_name" content="Jaromir Konupka" />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta property="og:site_name" content={siteName} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://konupka.dev/imageofme.jpeg" />
-    <meta name="twitter:image:alt" content="Jaromír Konůpka photo" />
-    <meta name="twitter:creator" content="@ferrzo" />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
 
     <!-- Structured Data -->
-    <script type="application/ld+json" is:inline>
-      {
-        "@context": "https://schema.org/",
-        "@type": "WebSite",
-        "name": "Jaromir Konupka",
-        "url": "https://konupka.dev"
-      }
-    </script>
-
-    <script type="application/ld+json" is:inline>
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Jaromír Konůpka",
-        "url": "https://konupka.dev/",
-        "image": "https://konupka.dev/imageofme.jpeg",
-        "jobTitle": "Frontend Developer",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Actum Digital",
-          "url": "https://www.actumdigital.com/"
-        },
-        "sameAs": [
-          "https://www.facebook.com/jaromirkonupka/",
-          "https://www.linkedin.com/in/jaromirkonupka/",
-          "https://www.github.com/ferrzo"
-        ],
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": "https://konupka.dev/"
-        }
-      }
-    </script>
+    {!noindex && <script type="application/ld+json" is:inline set:html={jsonLd}></script>}
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <Header />
-    <main class="container">
+    <main id="main-content" class="container" tabindex="-1">
       <slot />
     </main>
     <Footer />

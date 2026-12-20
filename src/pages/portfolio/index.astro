@@ -22,6 +22,7 @@ const projectsWithLogos = await Promise.all(
 ---
 
 <BaseLayout
+  pageType="CollectionPage"
   title="Portfolio | Jaromir Konupka"
   description="Projects and clients I've worked with as a frontend developer — Angular, Ionic, TypeScript and more."
 >
@@ -75,13 +76,13 @@ const projectsWithLogos = await Promise.all(
 
   .subtitle {
     font-size: 1.1rem;
-    color: rgba(255, 255, 255, 0.82);
+    color: #fff;
     margin: 0;
   }
 
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     gap: 1.5rem;
     padding: 1rem 0 3rem;
   }
@@ -96,7 +97,7 @@ const projectsWithLogos = await Promise.all(
     overflow: hidden;
     text-decoration: none;
     color: inherit;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s, border-color 0.3s, color 0.3s;
   }
 
   .project-card:hover {
@@ -154,7 +155,7 @@ const projectsWithLogos = await Promise.all(
 
   .card-company {
     font-size: 0.9rem;
-    color: var(--primary-color);
+    color: var(--accent-text);
     font-weight: 600;
     margin: 0;
   }
@@ -180,7 +181,7 @@ const projectsWithLogos = await Promise.all(
     padding: 0.2rem 0.65rem;
     border-radius: 999px;
     background: rgba(99, 102, 241, 0.1);
-    color: var(--primary-color);
+    color: var(--accent-text);
     border: 1px solid rgba(99, 102, 241, 0.2);
   }
 
@@ -195,7 +196,7 @@ const projectsWithLogos = await Promise.all(
     margin-top: 0.75rem;
     font-size: 0.9rem;
     font-weight: 600;
-    color: var(--primary-color);
+    color: var(--accent-text);
   }
 
   @keyframes fadeIn {

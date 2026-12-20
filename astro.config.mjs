@@ -10,7 +10,4 @@ export default defineConfig({
   site: 'https://konupka.dev',
   trailingSlash: 'always',
   integrations: [sitemap({ filter: (page) => !page.endsWith('/contact/success/') })],
-  image: {
-    domains: ['cdn.jsdelivr.net']
-  }
 });

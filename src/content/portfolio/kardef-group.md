@@ -5,7 +5,7 @@ logoId: kardef_logo.webp
 role: Frontend Developer
 year: "2026"
 technologies: ["Astro", "TypeScript", "HTML5", "CSS3", "Responsive Design"]
-url: https://www.kardef-group.com
+url: https://kardef-group.com/
 excerpt: Built a polished B2B website for KARDEF Group, showcasing frozen fruit, vegetables, and cocoa powder with clear product navigation and strong conversion-focused contact flows.
 order: 1
 logoNeedsBackground: true
