@@ -47,6 +47,30 @@ test('theme preference persists after navigation and reload', async ({ page }) =
   await expect(page.getByRole('button', { name: 'Dark theme' })).toHaveAttribute('aria-pressed', 'true');
 });
 
+for (const theme of ['light', 'dark'] as const) {
+  test(`client links remain readable in ${theme} mode`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+    await page.goto('/');
+    const links = page.locator('.client-list a');
+    expect(await links.count()).toBeGreaterThan(0);
+
+    for (const link of await links.all()) {
+      await expect(link).toBeVisible();
+      const contrast = await link.evaluate((element) => {
+        const parseColor = (color: string) => color.match(/[\d.]+/g)!.slice(0, 3).map(Number);
+        const luminance = (channels: number[]) => channels
+          .map((channel) => channel / 255)
+          .map((channel) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
+          .reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
+        const foreground = luminance(parseColor(getComputedStyle(element).color));
+        const background = luminance(parseColor(getComputedStyle(element.closest('section')!).backgroundColor));
+        return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
+      });
+      expect(contrast, `${await link.innerText()} contrast`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+}
+
 test('homepage and portfolio images load', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const route of ['/', '/portfolio/', '/portfolio/kardef-group/']) {

@@ -198,6 +198,10 @@ html.dark {
   --accent-text: #c7d2fe;
 }
 
+.dark body {
+  color: var(--color-dark);
+}
+
 .dark section {
   background: var(--surface-color-dark);
   border-color: var(--border-color-dark);
