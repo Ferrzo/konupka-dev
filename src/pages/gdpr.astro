@@ -210,19 +210,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     color: var(--accent-text);
   }
 
-  :global(.dark) .gdpr-card {
-    background: var(--surface-color-dark);
-    border-color: var(--border-color-dark);
+  .gdpr-card {
+    background: var(--surface-color);
+    border-color: var(--border-color);
   }
 
-  :global(.dark) .gdpr-block h2 {
-    color: var(--color-dark);
+  .gdpr-block h2 {
+    color: var(--color);
   }
 
-  :global(.dark) .gdpr-block p,
-  :global(.dark) .gdpr-block ul,
-  :global(.dark) .last-updated {
-    color: var(--color-secondary-dark);
+  .gdpr-block p,
+  .gdpr-block ul,
+  .last-updated {
+    color: var(--color-secondary);
   }
 
   @media (max-width: 640px) {

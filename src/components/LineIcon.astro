@@ -1,0 +1,12 @@
+---
+interface Props { name: 'code' | 'layers' | 'grid' | 'terminal' | 'mail'; }
+const { name } = Astro.props;
+---
+<svg class="line-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {name === 'code' && <><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></>}
+  {name === 'layers' && <><path d="M12.83 2.18a2 2 0 0 0-1.66 0l-8 3.64a2 2 0 0 0 0 3.64l8 3.64a2 2 0 0 0 1.66 0l8-3.64a2 2 0 0 0 0-3.64z" /><path d="M2 12a2 2 0 0 0 1.17 1.82l8 3.64a2 2 0 0 0 1.66 0l8-3.64A2 2 0 0 0 22 12" /><path d="M2 17a2 2 0 0 0 1.17 1.82l8 3.64a2 2 0 0 0 1.66 0l8-3.64A2 2 0 0 0 22 17" /></>}
+  {name === 'grid' && <><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></>}
+  {name === 'terminal' && <><path d="m4 17 6-6-6-6" /><path d="M12 19h8" /></>}
+  {name === 'mail' && <><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></>}
+</svg>
+<style>.line-icon { display: block; flex: none; color: var(--primary-color); }</style>

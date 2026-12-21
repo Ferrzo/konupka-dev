@@ -33,15 +33,14 @@ test('homepage portfolio links lead to project pages', async () => {
   }
 });
 
-test('homepage skill icons are served locally', async () => {
+test('homepage presents the requested expertise and selected work', async () => {
   const response = await fetch(new URL('/', site));
   assert.equal(response.status, 200);
   const html = await response.text();
-  const icons = [...new Set([...html.matchAll(/src="(\/skills\/[a-z0-9-]+\.svg)"/gi)].map((match) => match[1]))];
-  assert.equal(icons.length, 7, 'expected seven local skill icons');
-  for (const icon of icons) {
-    const result = await fetch(new URL(icon, site));
-    assert.equal(result.status, 200, `${icon} returned ${result.status}`);
-    assert.match(result.headers.get('content-type') || '', /image\/svg\+xml/i, `${icon} has an unexpected content type`);
+  for (const heading of ['Frontend Engineering', 'Enterprise Commerce', 'Design Systems', 'Modern Engineering']) {
+    assert.ok(html.includes(heading), `missing expertise: ${heading}`);
+  }
+  for (const route of ['/portfolio/czub/', '/portfolio/siko/', '/portfolio/kardef-group/']) {
+    assert.ok(html.includes(`href="${route}"`), `missing featured project: ${route}`);
   }
 });

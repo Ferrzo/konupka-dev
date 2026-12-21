@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'portfolio'>;
+  headingLevel?: 2 | 3;
+}
+
+const { project, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const logos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/logos/*.{jpeg,jpg,png,svg,webp}');
+const imagePath = `/src/assets/images/logos/${project.data.logoId}`;
+if (!logos[imagePath]) throw new Error(`Missing project logo: ${imagePath}`);
+const logo = (await logos[imagePath]()).default;
+const screenshots = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/screenshots/*.{jpeg,jpg,png,webp}');
+const screenshotPath = project.data.screenshotId && `/src/assets/images/screenshots/${project.data.screenshotId}`;
+if (screenshotPath && !screenshots[screenshotPath]) throw new Error(`Missing project screenshot: ${screenshotPath}`);
+const screenshot = screenshotPath ? (await screenshots[screenshotPath]()).default : undefined;
+---
+
+<article class="project-card">
+  <div class:list={["project-image", { "has-screenshot": screenshot }]}>
+    <Image src={screenshot ?? logo} alt="" width={640} loading="lazy" decoding="async" />
+  </div>
+  <div class="project-body">
+    <Heading class="project-heading"><a href={`/portfolio/${project.id}/`}>{project.data.company}<span aria-hidden="true"> →</span></a></Heading>
+    <p class="project-type">{project.data.title}</p>
+    <p class="project-excerpt">{project.data.excerpt}</p>
+    <ul class="project-tags" aria-label="Technologies">
+      {project.data.technologies.slice(0, 3).map((technology) => <li>{technology}</li>)}
+    </ul>
+  </div>
+</article>
+
+<style>
+  .project-card { display: flex; flex-direction: column; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 0.75rem; overflow: hidden; min-width: 0; }
+  .project-image { display: flex; align-items: center; justify-content: center; height: 128px; padding: 1.5rem; background: #1b2b3e; border-bottom: 1px solid var(--border-color); }
+  .project-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .project-image.has-screenshot { padding: 0; }
+  .project-image.has-screenshot img { object-fit: cover; }
+  .project-body { display: flex; flex-direction: column; flex: 1; padding: 1.1rem; }
+  .project-heading { display: block; margin: 0; font-size: 1.15rem; line-height: 1.4; }
+  .project-heading::after { display: none; }
+  .project-heading a { display: flex; justify-content: space-between; gap: 0.5rem; color: var(--color); text-decoration: none; }
+  .project-heading a:hover { text-decoration: underline; }
+  .project-heading span { color: var(--primary-color); }
+  .project-type { margin: 0.2rem 0 0; font-size: 0.9rem; font-weight: 600; }
+  .project-excerpt { margin: 0.75rem 0 1rem; font-size: 0.9rem; line-height: 1.55; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: auto 0 0; padding: 0; list-style: none; }
+  .project-tags li { padding: 0.2rem 0.5rem; border: 1px solid #6c7d95; border-radius: 0.4rem; color: var(--color); font-size: 0.75rem; font-weight: 600; }
+</style>

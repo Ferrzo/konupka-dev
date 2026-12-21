@@ -3,42 +3,14 @@ const currentPath = Astro.url.pathname;
 const isPortfolio = currentPath === '/portfolio' || currentPath.startsWith('/portfolio/');
 const isContact = currentPath === '/contact' || currentPath.startsWith('/contact/');
 ---
-
 <nav aria-label="Main navigation">
-  <a class="header-link" href="/" class:list={[{ active: currentPath === '/' }]} aria-current={currentPath === '/' ? 'page' : undefined}>About</a>
-  <a class="header-link" href="/portfolio/" class:list={[{ active: isPortfolio }]} aria-current={currentPath === '/portfolio/' ? 'page' : undefined}>Portfolio</a>
-  <a class="header-link" href="/contact/" class:list={[{ active: isContact }]} aria-current={currentPath === '/contact/' ? 'page' : undefined}>Contact</a>
+  <a href="/" class:list={['header-link', { active: currentPath === '/' }]} aria-current={currentPath === '/' ? 'page' : undefined}>About</a>
+  <a href="/portfolio/" class:list={['header-link', { active: isPortfolio }]} aria-current={currentPath === '/portfolio/' ? 'page' : undefined}>Portfolio</a>
+  <a href="/contact/" class:list={['header-link', { active: isContact }]} aria-current={currentPath === '/contact/' ? 'page' : undefined}>Contact</a>
 </nav>
-
 <style>
-  nav {
-    display: flex;
-    gap: 0.25rem;
-    padding: 0.25rem;
-    border-radius: 12px;
-    background: #1e293b;
-  }
-
-  a {
-    text-decoration: none;
-  }
-
-  .header-link {
-    font-weight: 600;
-    font-size: 0.95rem;
-    padding: 0.4rem 0.8rem;
-    border-radius: 8px;
-    color: #fff;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-
-  .header-link:hover {
-    background: #475569;
-    color: #fff;
-  }
-
-  .header-link.active {
-    color: #1e293b;
-    background: #fff;
-  }
+  nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .header-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0.45rem 0.8rem; border-radius: 0.5rem; color: var(--color); font-size: 0.95rem; font-weight: 600; text-decoration: none; }
+  .header-link:hover { background: var(--surface-hover); }
+  .header-link.active { color: #0f172a; background: #f1f5f9; }
 </style>

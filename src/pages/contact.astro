@@ -1,16 +1,17 @@
 ---
 export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { availability } from '../data/profile';
 ---
 
 <BaseLayout
   pageType="ContactPage"
   title="Contact | Jaromir Konupka"
-  description="Get in touch with Jaromír Konůpka, an Angular frontend developer."
+  description="Get in touch with Jaromír Konůpka, a senior frontend developer specializing in Angular and enterprise applications."
 >
   <div class="page-header">
     <h1>Get in Touch</h1>
-    <p class="subtitle">Available immediately for freelance projects and B2B contracts. Have a project in mind? I'd love to hear from you.</p>
+    <p class="subtitle">{availability} Have a project in mind? I'd love to hear from you.</p>
   </div>
 
   <section class="contact-section">
@@ -84,19 +85,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <ul class="contact-links">
           <li>
             <a href="mailto:jaromir@konupka.dev" class="contact-link">
-              <span class="link-icon">✉</span>
+              <span class="link-icon" aria-hidden="true"><img src="/mail-white.svg" alt="" width="20" height="20" /></span>
               <span>jaromir@konupka.dev</span>
             </a>
           </li>
           <li>
             <a href="https://www.linkedin.com/in/jaromirkonupka/" target="_blank" rel="noopener noreferrer" class="contact-link">
-              <span class="link-icon">in</span>
+              <span class="link-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.97V9.21h2.96v9.54ZM6.45 7.9a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.3 10.85H15.8v-4.64c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.72H9.5V9.21h2.84v1.3h.04c.4-.75 1.36-1.55 2.8-1.55 3 0 3.56 1.98 3.56 4.55v5.24Z" /></svg></span>
               <span>LinkedIn</span>
             </a>
           </li>
           <li>
             <a href="https://github.com/ferrzo" target="_blank" rel="noopener noreferrer" class="contact-link">
-              <span class="link-icon">&#123;&#125;</span>
+              <span class="link-icon" aria-hidden="true"><img src="/github-mark-white.svg" alt="" width="20" height="20" /></span>
               <span>GitHub</span>
             </a>
           </li>
@@ -107,262 +108,65 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </BaseLayout>
 
 <style>
-  .page-header {
-    padding: 2rem 0 1rem;
-    animation: fadeIn 0.6s ease-out;
-  }
-
-  .page-header h1 {
-    margin: 0 0 0.5rem;
-  }
-
-  .subtitle {
-    font-size: 1.1rem;
-    color: #fff;
-    margin: 0;
-  }
-
+  .page-header { padding: clamp(2rem, 5vw, 4rem) 0 1.5rem; max-width: 46rem; }
+  .page-header h1 { margin: 0 0 0.5rem; }
+  .subtitle { margin: 0; }
   .contact-section {
     display: grid;
-    grid-template-columns: 1fr 320px;
-    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+    gap: 1.25rem;
     align-items: start;
-    padding-bottom: 3rem;
-  }
-
-  /* override global section styles */
-  .contact-section {
+    margin: 0 0 var(--space-section);
+    padding: 0;
     background: none;
-    border-radius: 0;
-    padding-top: 0;
-    margin: 0;
-    box-shadow: none;
-    border: none;
-    backdrop-filter: none;
-    transform: none;
-    padding-left: 0;
-    padding-right: 0;
+    border: 0;
   }
-
-  .contact-section:hover {
-    transform: none;
-    box-shadow: none;
-    background: none;
-  }
-
-  .contact-form {
+  .contact-form, .aside-card {
     background: var(--surface-color);
-    border-radius: 24px;
     border: 1px solid var(--border-color);
-    box-shadow: var(--shadow-lg);
-    padding: clamp(1.25rem, 5vw, 2.5rem);
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    animation: fadeIn 0.6s ease-out;
+    border-radius: var(--radius-card);
+    padding: clamp(1.25rem, 4vw, 2rem);
   }
-
-  .hidden {
-    display: none;
-  }
-
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  label {
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: var(--color);
-  }
-
-  input[type="text"],
-  input[type="email"],
-  textarea {
+  .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+  .hidden { display: none; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  label { font-weight: 600; font-size: 0.95rem; color: var(--color); }
+  input[type="text"], input[type="email"], textarea {
     width: 100%;
     padding: 0.75rem 1rem;
-    border: 1.5px solid var(--border-color);
-    border-radius: 12px;
-    font-size: 1rem;
-    font-family: inherit;
-    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid #6c7d95;
+    border-radius: 0.5rem;
+    font: inherit;
+    background: var(--background-color);
     color: var(--color);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    resize: vertical;
   }
-
-  input[type="text"]:focus,
-  input[type="email"]:focus,
-  textarea:focus {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
-  }
-
-  input[type="text"]:focus-visible,
-  input[type="email"]:focus-visible,
-  textarea:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 3px;
-    box-shadow: 0 0 0 6px #1e293b;
-  }
-
-  .gdpr-consent .checkbox-label {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.6rem;
-    font-size: 0.9rem;
-    color: var(--color-secondary);
-    cursor: pointer;
-    line-height: 1.5;
-  }
-
-  .gdpr-consent input[type="checkbox"] {
-    width: 1rem;
-    height: 1rem;
-    flex-shrink: 0;
-    margin-top: 0.2rem;
-    accent-color: var(--primary-color);
-    cursor: pointer;
-  }
-
-  .gdpr-consent a {
-    color: var(--accent-text);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
-  .gdpr-consent a:hover {
-    color: var(--accent-text);
-  }
-
+  textarea { resize: vertical; }
+  input::placeholder, textarea::placeholder { color: #aabbd0; opacity: 1; }
+  .checkbox-label { display: flex; align-items: flex-start; gap: 0.75rem; color: var(--color-secondary); line-height: 1.5; cursor: pointer; }
+  .checkbox-label input { color-scheme: dark; width: 1.5rem; height: 1.5rem; flex-shrink: 0; margin: 0.2rem 0 0; accent-color: var(--primary-color); }
+  .checkbox-label a { color: var(--accent-text); text-underline-offset: 2px; }
   .submit-btn {
     align-self: flex-start;
-    padding: 0.8rem 2.2rem;
-    background: linear-gradient(135deg, var(--primary-dark), #3730a3);
+    min-height: 48px;
+    padding: 0.75rem 1.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: var(--primary-dark);
     color: #fff;
+    font: inherit;
     font-weight: 700;
-    font-size: 1rem;
-    border: none;
-    border-radius: 12px;
     cursor: pointer;
-    transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s, border-color 0.3s, color 0.3s;
-    box-shadow: var(--shadow-md);
   }
-
-  .submit-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
-  }
-
-  .submit-btn:active {
-    transform: translateY(0);
-  }
-
-  .aside-card {
-    background: var(--surface-color);
-    border-radius: 24px;
-    border: 1px solid var(--border-color);
-    box-shadow: var(--shadow-lg);
-    padding: 2rem;
-    animation: fadeIn 0.7s ease-out;
-  }
-
-  .aside-card h2 {
-    font-size: 1.1rem;
-    margin: 0 0 1.25rem;
-  }
-
-  .aside-card h2::after {
-    width: 100%;
-  }
-
-  .contact-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .contact-link {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    text-decoration: none;
-    color: var(--color);
-    font-weight: 500;
-    font-size: 0.95rem;
-    padding: 0.6rem 0.8rem;
-    border-radius: 10px;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-
-  .contact-link:hover {
-    background: rgba(99, 102, 241, 0.1);
-    color: var(--accent-text);
-  }
-
-  .link-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    background: rgba(99, 102, 241, 0.1);
-    color: var(--accent-text);
-    font-weight: 700;
-    font-size: 0.85rem;
-    flex-shrink: 0;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(12px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
+  .submit-btn:hover { background: #4338ca; }
+  .aside-card h2 { display: block; margin: 0 0 1rem; font-size: 1.15rem; }
+  .aside-card h2::after { display: none; }
+  .contact-links { list-style: none; padding: 0; margin: 0; }
+  .contact-link { display: flex; align-items: center; gap: 0.75rem; min-height: 48px; color: var(--color); text-decoration: none; overflow-wrap: anywhere; }
+  .contact-link:hover { color: var(--accent-text); text-decoration: underline; }
+  .link-icon { display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 0.5rem; background: var(--surface-hover); color: var(--accent-text); font-weight: 700; }
+  @media (max-width: 520px) { .page-header { padding-top: 1.25rem; } }
   @media (max-width: 768px) {
-    .contact-section {
-      grid-template-columns: 1fr;
-    }
-
-    .submit-btn {
-      width: 100%;
-      text-align: center;
-    }
-  }
-
-  :global(.dark) .contact-form,
-  :global(.dark) .aside-card {
-    background: var(--surface-color-dark);
-    border-color: var(--border-color-dark);
-  }
-
-  :global(.dark) input[type="text"],
-  :global(.dark) input[type="email"],
-  :global(.dark) textarea {
-    background: rgba(30, 41, 59, 0.8);
-    border-color: var(--border-color-dark);
-    color: var(--color-dark);
-  }
-
-  :global(.dark) input::placeholder,
-  :global(.dark) textarea::placeholder {
-    color: var(--color-secondary-dark);
-  }
-
-  :global(.dark) label {
-    color: var(--color-dark);
-  }
-
-  :global(.dark) .subtitle {
-    color: var(--color-secondary-dark);
-  }
-
-  :global(.dark) .contact-link {
-    color: var(--color-dark);
+    .contact-section { grid-template-columns: 1fr; }
+    .submit-btn { width: 100%; }
   }
 </style>

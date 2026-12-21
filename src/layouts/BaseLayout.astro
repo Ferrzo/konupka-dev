@@ -11,8 +11,8 @@ interface Props {
 }
 
 const {
-  title = "Jaromir Konupka | Frontend Developer",
-  description = "Jaromír Konůpka is a frontend developer building responsive web and mobile apps with Angular and modern web technologies.",
+  title = "Jaromir Konupka | Senior Frontend Developer",
+  description = "Jaromír Konůpka is a senior frontend developer building responsive web and mobile apps with Angular and modern web technologies.",
   noindex = false,
   pageType = "WebPage",
 } = Astro.props;
@@ -54,7 +54,7 @@ const structuredData = {
         name: "Jaromír Konůpka",
         url: homeUrl.href,
         image: new URL("/imageofme.jpeg", homeUrl).href,
-        jobTitle: "Frontend Developer",
+        jobTitle: "Senior Frontend Developer",
         worksFor: {
           "@type": "Organization",
           name: "Actum Digital",
@@ -76,17 +76,8 @@ const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <script is:inline>
-      (() => {
-        let savedTheme;
-        try { savedTheme = localStorage.getItem('theme'); } catch { /* Storage is optional. */ }
-        const isDark = savedTheme === 'dark' ||
-          (savedTheme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.classList.toggle('dark', isDark);
-      })();
-    </script>
     <title>{title}</title>
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/png" href="/favicon-48.png" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 

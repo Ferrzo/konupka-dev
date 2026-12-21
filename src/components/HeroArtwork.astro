@@ -1,0 +1,17 @@
+<div class="hero-art">
+  <img
+    src="/hero-portrait.webp"
+    alt="Portrait of Jaromír Konůpka outdoors"
+    width="800"
+    height="800"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+</div>
+
+<style>
+  .hero-art { display: flex; justify-content: center; }
+  .hero-art img { display: block; width: min(100%, 440px); aspect-ratio: 1; height: auto; object-fit: cover; border-radius: 50%; }
+  @media (max-width: 768px) { .hero-art img { width: min(100%, 320px); } }
+</style>

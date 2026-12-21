@@ -26,6 +26,11 @@ This review covers the Astro source, local production builds, and public HTTP ch
 - Checked the live site on 20 December 2026. HTTP and `www` redirect to the HTTPS apex, and slashless portfolio and contact URLs return a 301 to their trailing-slash versions. The `www` redirect preserved both the path and query string. `robots.txt` points to the live sitemap index, and all 11 entries returned HTTP 200 with matching canonical and Open Graph URLs. Tracking parameters stayed out of both tags on the four sampled routes. The confirmation page was excluded from the sitemap and served `noindex`.
 - Reviewed social previews and structured data. The live homepage serves share tags pointing to a 1530×2040 portrait JPEG, which returns HTTP 200, and the 1200×630 landscape card in the repository currently returns HTTP 404 on production. Local metadata points to the landscape card. The homepage now links a `ProfilePage`, `Person`, and `WebSite`, with page-specific types for the portfolio and contact pages.
 
+## Redesign quality review — 21 December 2026
+
+- Reviewed the homepage, portfolio and contact page at five viewport widths, expanded route coverage, and corrected narrow-screen project-link wrapping, homepage section spacing and the consent checkbox size. Local build, output, browser and representative automated accessibility checks passed; see `REDESIGN_IMPLEMENTATION_PLAN.md` for details and screenshot locations.
+- The current redesign is dark-only; earlier references in this historical review to a theme toggle and light theme describe the previous implementation. Assistive-technology testing, any unresolved rendered contrast cases, production checks and performance measurement remain open.
+
 ## Still to be done
 
 1. **Production domain and HTTP headers:** Verify the next Netlify deployment serves the new metadata and response headers. On 20 December 2026, the live homepage returned `nosniff`, while the sampled static confirmation page did not. Neither served the configured `Referrer-Policy`. Confirm sitemap submission in Search Console if access is available.
