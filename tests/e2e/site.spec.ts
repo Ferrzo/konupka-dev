@@ -4,16 +4,23 @@ const pages = [
   { path: '/', heading: 'Senior Frontend Developer' },
   { path: '/portfolio/', heading: 'Portfolio' },
   { path: '/portfolio/kardef-group/', heading: 'B2B Food Supply Website' },
+  { path: '/portfolio/czub/', heading: 'B2B E-commerce Platform' },
+  { path: '/portfolio/siko/', heading: 'E-commerce Platform' },
+  { path: '/portfolio/cohora/', heading: 'Customer Engagement Platform' },
+  { path: '/portfolio/nedbank/', heading: 'Internet Banking Application' },
+  { path: '/portfolio/booktickets/', heading: 'Event Ticketing Platform' },
+  { path: '/portfolio/atos/', heading: 'Enterprise Solutions' },
   { path: '/contact/', heading: 'Get in Touch' },
   { path: '/gdpr/', heading: 'Privacy Policy' },
   { path: '/contact/success/', heading: 'Message sent!' },
 ];
 
-for (const width of [320, 375, 768, 1024, 1440]) {
+for (const width of [320, 375, 390, 768, 1024, 1440]) {
   test(`pages fit a ${width}px viewport`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
     for (const route of pages) {
       const response = await page.goto(route.path);
       expect(response?.status(), route.path).toBe(200);
@@ -133,4 +140,43 @@ test('homepage features requested projects and working calls to action', async (
   await expect(page.getByRole('link', { name: 'View my work' })).toHaveAttribute('href', '/portfolio/');
   await expect(page.getByRole('link', { name: 'Get in touch' })).toHaveCount(2);
   await expect(page.getByRole('heading', { name: 'Expertise' })).toBeVisible();
+});
+
+test('portfolio cards link to all project details', async ({ page }) => {
+  await page.goto('/portfolio/');
+  const cards = page.locator('.projects-grid article');
+  await expect(cards).toHaveCount(7);
+  for (const card of await cards.all()) {
+    const link = card.getByRole('heading', { level: 2 }).getByRole('link');
+    const href = await link.getAttribute('href');
+    expect(href).toMatch(/^\/portfolio\/[^/]+\/$/);
+    const response = await page.request.get(href!);
+    expect(response.status(), href!).toBe(200);
+  }
+});
+
+test('contact form requires its fields and consent', async ({ page }) => {
+  await page.goto('/contact/');
+  const form = page.locator('form[name="contact"]');
+  await page.getByRole('button', { name: 'Send Message' }).click();
+  await expect(page.getByRole('textbox', { name: 'Name' })).toBeFocused();
+  await page.getByRole('textbox', { name: 'Name' }).fill('Test');
+  await page.getByRole('textbox', { name: 'Email' }).fill('test@example.com');
+  await page.getByRole('textbox', { name: 'Message' }).fill('Test message');
+  expect(await form.evaluate((element: HTMLFormElement) => element.checkValidity())).toBe(false);
+  await page.getByRole('checkbox').check();
+  expect(await form.evaluate((element: HTMLFormElement) => element.checkValidity())).toBe(true);
+});
+
+test('long project website links remain visible on narrow screens', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto('/portfolio/nedbank/');
+  const link = page.getByRole('link', { name: /secured\.nedbank\.com\.na/ });
+  await link.focus();
+  const bounds = await link.evaluate((element) => [...element.getClientRects()].map(({ left, right }) => ({ left, right })));
+  expect(bounds.length).toBeGreaterThan(0);
+  for (const { left, right } of bounds) {
+    expect(left).toBeGreaterThanOrEqual(0);
+    expect(right).toBeLessThanOrEqual(320);
+  }
 });

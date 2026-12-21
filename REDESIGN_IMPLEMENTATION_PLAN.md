@@ -1,6 +1,6 @@
 # Portfolio redesign implementation plan
 
-**Status:** Phases 1 and 2 implemented; phases 3–4 remain. The Product Owner deferred new images. Production deployment requires separate explicit approval.
+**Status:** Phases 1–4 implemented and locally reviewed; production and assistive-technology follow-ups remain. The Product Owner deferred new images. Production deployment requires separate explicit approval.
 
 ## Repository assessment
 
@@ -67,6 +67,13 @@
 
 **Phase checks:** Run build-output checks for routes, sitemap, form markup and metadata; exercise navigation, form validation, keyboard focus and the confirmation page locally. Local checks cannot establish that hosted Netlify submissions are delivered; the existing production form was confirmed by the owner.
 
+### Phase 3 validation — 21 December 2026
+
+- The portfolio listing now shares the homepage project card and retains all seven project routes. Contact and confirmation pages use the redesign surfaces and controls; the Netlify form fields and configuration remain unchanged.
+- `npm run build` passed with no Astro diagnostics, and all five build-output checks passed, including form and sitemap coverage.
+- All 29 Playwright tests passed, including seven project links, form validation, keyboard focus, responsive overflow and automated accessibility checks. The browser suite used a temporary local Astro configuration without the Netlify adapter because its development integration writes outside the workspace; the production build used the real configuration.
+- Hosted form delivery was not tested. Full visual acceptance, assistive-technology testing and production verification remain in phase 4.
+
 ## Phase 4 — Quality assurance and visual acceptance
 
 1. Run `npm run build`, `npm run test:build`, applicable site-output checks and the updated isolated Playwright suite. Cover all existing routes and relevant project detail pages, including narrow/mobile navigation, responsive overflow, focus, reduced motion, image loading and console errors.
@@ -74,6 +81,13 @@
 3. Capture **full-page screenshots** of `/`, `/portfolio/` and `/contact/` at **1440, 1024, 768, 390 and 320 CSS pixels**: 15 screenshots in total. Inspect all captures against the supplied reference for layout, typography, spacing, image integration, content hierarchy and overflow. Fix issues and repeat affected captures. Keep screenshots as review artifacts, without committing generated files unless requested.
 4. Verify canonical and Open Graph URLs, titles, descriptions, social image, structured data, sitemap and noindex behavior against the rendered pages. Review existing `IMPROVEMENTS.md` follow-ups and document what was completed and what still requires deployment, production testing or owner input.
 5. Summarize changed files, phase validation, any asset or accessibility limitations and visual evidence for Product Owner review. Do not deploy without explicit approval.
+
+### Phase 4 validation — 21 December 2026
+
+- `npm run build`, five build-output checks, three local site-output checks and the Playwright suite passed. Browser coverage includes all seven project detail pages at 320, 375, 390, 768, 1024 and 1440px, console and page errors, image loading, keyboard focus, reduced motion and form validation. Browser checks used an isolated local configuration without the Netlify adapter; the build used the actual Netlify configuration.
+- Axe scans found no automated violations on six representative routes at 320 and 1440px. A keyboard traversal at both widths checked focus outlines across all routes, and the long Nedbank website link was fixed to wrap within the narrow layout. The contact checkbox was enlarged to 24px. Heading hierarchy and form labels were reviewed; inline privacy links retain their text-sized targets. Representative foreground/background contrast calculations passed, including 6.29:1 for white on the primary button. These checks are not a WCAG certification; assistive-technology testing and review of any unresolved rendered contrast remain open.
+- Captured and inspected the 15 full-page homepage, portfolio and contact screenshots at the five requested widths against the reference. The mobile Selected Work heading spacing was corrected and affected captures repeated. Screenshots are local review artifacts in `/private/tmp/konupka-phase4/`, not repository files. Existing logos and hiking art remain the approved fallback for deferred imagery.
+- Local metadata checks covered canonical and Open Graph URLs, titles, descriptions, social image, structured data and confirmation noindex. Build checks covered the sitemap and form markup. No deployment or hosted form submission was performed; deployed headers, redirects, social previews, form delivery and performance remain production follow-ups in `IMPROVEMENTS.md`.
 
 ## Risks and decisions
 
