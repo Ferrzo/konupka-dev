@@ -76,15 +76,6 @@ const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <script is:inline>
-      (() => {
-        let savedTheme;
-        try { savedTheme = localStorage.getItem('theme'); } catch { /* Storage is optional. */ }
-        const isDark = savedTheme === 'dark' ||
-          (savedTheme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.classList.toggle('dark', isDark);
-      })();
-    </script>
     <title>{title}</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="canonical" href={canonicalUrl} />

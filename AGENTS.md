@@ -12,7 +12,7 @@ This repository is Jaromír Konůpka's personal portfolio. Keep changes consiste
 
 ## Working conventions
 
-- Follow the existing Astro and CSS patterns. Prefer semantic HTML, accessible controls, responsive layouts, and the existing light and dark themes. Avoid adding client-side JavaScript or dependencies without a clear need.
+- Follow the existing Astro and CSS patterns. Prefer semantic HTML, accessible controls, responsive layouts, and the dark-only design. Avoid adding client-side JavaScript or dependencies without a clear need.
 - Keep page titles, descriptions, canonical URLs, and heading hierarchy accurate. The contact success page is intentionally excluded from the sitemap and marked `noindex`.
 - Keep contact form fields and Netlify form detection compatible when editing the form. Verify hosted behavior on Netlify before claiming submissions work.
 - When changing portfolio entries, follow the collection schema and ensure the referenced logo exists. Check links and factual claims rather than assuming they are current.
@@ -22,5 +22,5 @@ This repository is Jaromír Konůpka's personal portfolio. Keep changes consiste
 
 - Install dependencies with `npm ci` when needed. Use `npm run dev` for local work and `npm run build` for Astro diagnostics and a production build. Netlify's configured build command is `astro build`, which does not include `astro check`.
 - For isolated browser checks, run `npx playwright install chromium` once and use `npm run test:e2e`; Playwright can start a local server and does not use the user's browser profile.
-- Test affected pages and interactions at desktop and mobile widths, including both themes where relevant. Check generated metadata and sitemap when changing SEO or routes. A local build alone does not verify deployed redirects, HTTP headers, image processing, or form delivery.
+- Test affected pages and interactions at desktop and mobile widths, including dark styling regardless of system color preference. Check generated metadata and sitemap when changing SEO or routes. A local build alone does not verify deployed redirects, HTTP headers, image processing, or form delivery.
 - See `SKILLS.MD` for task-specific workflows and `IMPROVEMENTS.md` for the existing review and follow-up ideas.

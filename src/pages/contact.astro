@@ -335,34 +335,34 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
   }
 
-  :global(.dark) .contact-form,
-  :global(.dark) .aside-card {
-    background: var(--surface-color-dark);
-    border-color: var(--border-color-dark);
+  .contact-form,
+  .aside-card {
+    background: var(--surface-color);
+    border-color: var(--border-color);
   }
 
-  :global(.dark) input[type="text"],
-  :global(.dark) input[type="email"],
-  :global(.dark) textarea {
+  input[type="text"],
+  input[type="email"],
+  textarea {
     background: rgba(30, 41, 59, 0.8);
-    border-color: var(--border-color-dark);
-    color: var(--color-dark);
+    border-color: var(--border-color);
+    color: var(--color);
   }
 
-  :global(.dark) input::placeholder,
-  :global(.dark) textarea::placeholder {
-    color: var(--color-secondary-dark);
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-secondary);
   }
 
-  :global(.dark) label {
-    color: var(--color-dark);
+  label {
+    color: var(--color);
   }
 
-  :global(.dark) .subtitle {
-    color: var(--color-secondary-dark);
+  .subtitle {
+    color: var(--color-secondary);
   }
 
-  :global(.dark) .contact-link {
-    color: var(--color-dark);
+  .contact-link {
+    color: var(--color);
   }
 </style>

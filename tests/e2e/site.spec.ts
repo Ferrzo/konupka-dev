@@ -9,67 +9,58 @@ const pages = [
   { path: '/contact/success/', heading: 'Message sent!' },
 ];
 
-for (const width of [320, 375, 1440]) {
-  test(`pages fit a ${width}px viewport in both themes`, async ({ page }) => {
+for (const width of [320, 375, 768, 1024, 1440]) {
+  test(`pages fit a ${width}px viewport`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
-
-    await page.goto('/');
-    for (const theme of ['light', 'dark']) {
-      await page.evaluate((value) => localStorage.setItem('theme', value), theme);
-      for (const route of pages) {
-        const response = await page.goto(route.path);
-        expect(response?.status(), route.path).toBe(200);
-        await expect(page.getByRole('heading', { level: 1, name: route.heading })).toBeVisible();
-        await expect(page.locator('html')).toHaveClass(theme === 'dark' ? /\bdark\b/ : /^(?!.*\bdark\b).*$/);
-        const overflow = await page.evaluate(() => ({
-          viewport: document.documentElement.clientWidth,
-          content: document.documentElement.scrollWidth,
-        }));
-        expect(overflow.content, `${route.path} (${theme}, ${width}px) overflows horizontally`).toBeLessThanOrEqual(overflow.viewport);
-      }
+    for (const route of pages) {
+      const response = await page.goto(route.path);
+      expect(response?.status(), route.path).toBe(200);
+      await expect(page.getByRole('heading', { level: 1, name: route.heading })).toBeVisible();
+      const overflow = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        content: document.documentElement.scrollWidth,
+      }));
+      expect(overflow.content, `${route.path} at ${width}px`).toBeLessThanOrEqual(overflow.viewport);
     }
     expect(errors).toEqual([]);
   });
 }
 
-test('theme preference persists after navigation and reload', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'light' });
-  await page.goto('/');
-  const toggle = page.getByRole('button', { name: 'Dark theme' });
-  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-  await toggle.click();
-  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('link', { name: 'Contact', exact: true }).click();
-  await expect(page.locator('html')).toHaveClass(/\bdark\b/);
-  await page.reload();
-  await expect(page.getByRole('button', { name: 'Dark theme' })).toHaveAttribute('aria-pressed', 'true');
-});
-
-for (const theme of ['light', 'dark'] as const) {
-  test(`client links remain readable in ${theme} mode`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
-    await page.goto('/');
-    const links = page.locator('.client-list a');
-    expect(await links.count()).toBeGreaterThan(0);
-
-    for (const link of await links.all()) {
-      await expect(link).toBeVisible();
-      const contrast = await link.evaluate((element) => {
-        const parseColor = (color: string) => color.match(/[\d.]+/g)!.slice(0, 3).map(Number);
-        const luminance = (channels: number[]) => channels
-          .map((channel) => channel / 255)
-          .map((channel) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
-          .reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
-        const foreground = luminance(parseColor(getComputedStyle(element).color));
-        const background = luminance(parseColor(getComputedStyle(element.closest('section')!).backgroundColor));
-        return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
-      });
-      expect(contrast, `${await link.innerText()} contrast`).toBeGreaterThanOrEqual(4.5);
+for (const preference of ['light', 'dark'] as const) {
+  test(`dark styling works with ${preference} system preference and JavaScript disabled`, async ({ browser }) => {
+    const context = await browser.newContext({ colorScheme: preference, javaScriptEnabled: false });
+    const page = await context.newPage();
+    for (const route of pages) {
+      await page.goto(route.path);
+      await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+      await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(9, 24, 39)');
+      await expect(page.getByRole('button', { name: 'Dark theme' })).toHaveCount(0);
     }
+    await context.close();
   });
 }
+
+test('client links have sufficient contrast against their section', async ({ page }) => {
+  await page.goto('/');
+  const links = page.locator('.client-list a');
+  expect(await links.count()).toBeGreaterThan(0);
+  for (const link of await links.all()) {
+    await expect(link).toBeVisible();
+    const contrast = await link.evaluate((element) => {
+      const parseColor = (color: string) => color.match(/[\d.]+/g)!.slice(0, 3).map(Number);
+      const luminance = (channels: number[]) => channels
+        .map((channel) => channel / 255)
+        .map((channel) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
+        .reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
+      const foreground = luminance(parseColor(getComputedStyle(element).color));
+      const background = luminance(parseColor(getComputedStyle(element.closest('section')!).backgroundColor));
+      return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
+    });
+    expect(contrast, `${await link.innerText()} contrast`).toBeGreaterThanOrEqual(4.5);
+  }
+});
 
 test('homepage and portfolio images load', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -100,28 +91,26 @@ test('keyboard users can skip navigation and reach the contact form', async ({ p
   await expect(page.getByRole('textbox', { name: 'Name' })).toBeFocused();
 });
 
-for (const theme of ['light', 'dark']) {
-  test(`contact fields show keyboard focus in ${theme} mode`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: theme as 'light' | 'dark' });
-    await page.goto('/contact/');
-    await page.keyboard.press('Tab');
-    await page.keyboard.press('Enter');
+test('contact fields show keyboard focus', async ({ page }) => {
+  await page.goto('/contact/');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
 
-    for (const name of ['Name', 'Email', 'Message']) {
-      await page.keyboard.press('Tab');
-      const field = page.getByRole('textbox', { name, exact: true });
-      await expect(field).toBeFocused();
-      const outline = await field.evaluate((element) => ({
-        style: getComputedStyle(element).outlineStyle,
-        width: parseFloat(getComputedStyle(element).outlineWidth),
-      }));
-      expect(outline.style).not.toBe('none');
-      expect(outline.width).toBeGreaterThanOrEqual(2);
-    }
+  for (const name of ['Name', 'Email', 'Message']) {
     await page.keyboard.press('Tab');
-    await expect(page.getByRole('checkbox')).toBeFocused();
-  });
-}
+    const field = page.getByRole('textbox', { name, exact: true });
+    await expect(field).toBeFocused();
+    const outline = await field.evaluate((element) => ({
+      style: getComputedStyle(element).outlineStyle,
+      width: parseFloat(getComputedStyle(element).outlineWidth),
+    }));
+    expect(outline.style).not.toBe('none');
+    expect(outline.width).toBeGreaterThanOrEqual(2);
+  }
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('checkbox')).toBeFocused();
+});
+
 
 test('reduced motion stops the continuous profile animation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
