@@ -8,7 +8,7 @@ Date: 21 December 2026
 
 ## Implementation
 
-- Preserved the approved dark layout, existing routes and integrations. The portrait-ready hero retains the hiking illustration; About Me uses the same illustration. Smaller derivatives of the existing artwork and favicon reduce transfer size while preserving the original files.
+- Preserved the approved dark layout, existing routes and integrations. The hero uses the owner-provided `public/hero-portrait.webp`; About Me retains the hiking illustration. Smaller derivatives of the existing artwork and favicon reduce transfer size while preserving the original files.
 - Balanced monochrome client logos; the portfolio leads with CZUB, Siko and KARDEF Group and uses the requested introduction. Internal card links use a right arrow; project website links retain the external arrow. Existing project descriptions and commercial collection were preserved for owner verification.
 - Contact links use SVG icons; placeholders and the native checkbox were refined. The form name, POST method, Netlify detection attributes, hidden form name, honeypot, required fields, consent and redirect remain in place. The confirmation page was reviewed.
 - The title uses Senior Frontend Developer, AI is described as part of the engineering workflow, and availability is centralized in `src/data/profile.ts`. The disabled CV link is in About Me, ready for an owner-approved English PDF. The previously existing `public/konupka.pdf` is still directly accessible by URL even while the link is hidden.
@@ -29,7 +29,7 @@ Changes in this work include `src/data/profile.ts`, `src/pages/index.astro`, `sr
 
 ## Lighthouse — local mobile lab
 
-Lighthouse 13.9.1, local production-build review server, simulated mobile throttling, one run per route. Scores are 0–100; timings are laboratory estimates, not field or hosted production measurements. Images served through Netlify's image endpoint were emulated with untransformed sources; the local server does not reproduce Netlify compression, caching or network behavior.
+Lighthouse 13.9.1, local production-build review server, simulated mobile throttling, one run per route. These measurements predate the supplied hero portrait and should be repeated for the updated homepage. Scores are 0–100; timings are laboratory estimates, not field or hosted production measurements. Images served through Netlify's image endpoint were emulated with untransformed sources; the local server does not reproduce Netlify compression, caching or network behavior.
 
 | Route | Performance | Accessibility | Best Practices | SEO | LCP | CLS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -53,7 +53,7 @@ Before asset optimization, the local home run reported 75 performance and 23.6 s
 
 ### OPTIONAL POST-RELEASE IMPROVEMENT
 
-- Supply an approved hero portrait and optionally project screenshots; current illustration and logos are fallbacks. Tune crop, alt text and delivery against the actual portrait when supplied.
+- Supply approved project screenshots if desired; the existing logos remain as fallbacks.
 - Complete screen-reader testing, review any unresolved contrast cases, and check additional devices and browsers. Native browser validation messages are accessible browser UI but are not visually identical between browsers.
 - Existing privacy text renders a few missing spaces around inline links and emphasized text; no policy edits were made under the instruction to preserve it. Review wording, spacing and the statement about continued use with the owner before changing it.
 - Review old unused components and duplicate legacy CSS only in a separately scoped cleanup. Investigate deployed CSS delivery and field performance, external links, and previously documented dependency findings.

@@ -132,6 +132,7 @@ test('reduced motion avoids continuous homepage animation', async ({ page }) => 
 
 test('homepage features requested projects and working calls to action', async ({ page }) => {
   await page.goto('/');
+  await expect(page.getByRole('img', { name: 'Portrait of Jaromír Konůpka outdoors' })).toHaveAttribute('src', '/hero-portrait.webp');
   const work = page.getByRole('region', { name: 'Selected Work' });
   await expect(work.locator('h3')).toHaveText(['CZUB →', 'Siko →', 'KARDEF Group →']);
   for (const [name, path] of [['CZUB', '/portfolio/czub/'], ['Siko', '/portfolio/siko/'], ['KARDEF Group', '/portfolio/kardef-group/']]) {

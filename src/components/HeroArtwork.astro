@@ -1,18 +1,13 @@
----
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
-import hikeImage from '../assets/images/hike_image-optimized.webp';
-
-interface Props {
-  portrait?: ImageMetadata;
-  portraitAlt?: string;
-}
-
-const { portrait, portraitAlt = 'Portrait of Jaromír Konůpka' } = Astro.props;
----
-
 <div class="hero-art">
-  <Image src={portrait ?? hikeImage} alt={portrait ? portraitAlt : ''} width={480} height={480} loading="eager" fetchpriority="high" decoding="async" />
+  <img
+    src="/hero-portrait.webp"
+    alt="Portrait of Jaromír Konůpka outdoors"
+    width="800"
+    height="800"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
 </div>
 
 <style>
