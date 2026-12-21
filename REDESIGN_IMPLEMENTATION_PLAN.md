@@ -1,6 +1,6 @@
 # Portfolio redesign implementation plan
 
-**Status:** Phase 1 implemented; phases 2–4 remain. The Product Owner deferred new images. Production deployment requires separate explicit approval.
+**Status:** Phases 1 and 2 implemented; phases 3–4 remain. The Product Owner deferred new images. Production deployment requires separate explicit approval.
 
 ## Repository assessment
 
@@ -18,7 +18,7 @@
 ## Assets and content
 
 - **Available:** `src/assets/images/hike_image.svg`, seven existing project logos, the self-hosted handwritten font, existing social icons and the social preview image. The hiking SVG is a square illustration; assess how well it integrates into the wider hero without distorting or obscuring it.
-- **Missing:** project screenshots, a separate cycling illustration and landscape silhouettes are not present in the repository. The supplied reference shows an intended atmosphere, not reusable image assets. For project cards, use the existing logos in deliberately designed image areas until genuine screenshots are available with permission. For the secondary illustration, reuse the existing hiking artwork or use a restrained decorative treatment; do not imply that it depicts cycling. Do not invent project screenshots.
+- **Missing:** project screenshots and a separate cycling illustration are not present in the repository. The supplied `public/landscape-silhouette.svg` is used decoratively behind About Me. The supplied reference shows an intended atmosphere, not reusable image assets. For project cards, use the existing logos in deliberately designed image areas until genuine screenshots are available with permission. For the secondary illustration, reuse the existing hiking artwork or use a restrained decorative treatment; do not imply that it depicts cycling. Do not invent project screenshots.
 - **Optional Product Owner input:** supply or authorize project screenshots and a cycling illustration, including permission to use them. These are not blockers to an implementation using the above fallbacks.
 - The brief supplies the requested senior positioning, expertise labels, AI-assisted workflow and personal interests. Use that approved copy while keeping the existing project collection as the source for project-specific claims. Preserve the previously confirmed current employment and availability where appropriate. Avoid adding unsupported responsibilities, results or endorsements.
 
@@ -50,6 +50,15 @@
 
 **Phase checks:** Test CTA and project links, content order, client contrast and keyboard navigation. Capture and inspect homepage screenshots at all five requested viewport widths.
 
+### Phase 2 validation — 21 December 2026
+
+- Implemented the new homepage using the existing hiking illustration and portfolio collection. The selected projects are explicitly ordered CZUB, Siko and KARDEF Group; the reusable project card uses their existing logos while new imagery is deferred.
+- Homepage metadata and Person structured data now match the approved senior title. The disabled CV download remains available in source.
+- Astro checks, production build and five build-output checks passed. The isolated Playwright run passed 27 application tests, plus a temporary screenshot capture. The existing-server site-output checks passed all three tests.
+- Captured and reviewed full-page homepage screenshots at 1440, 1024, 768, 390 and 320px. Corrected a logo crop found during review and recaptured the screenshots. The Astro development toolbar is visible in screenshots from the local dev server, not a feature of the production page.
+- The supplied landscape silhouette was added behind About Me and checked at desktop and mobile widths.
+- Portfolio and contact redesign, full three-page visual acceptance, assistive-technology testing and production verification remain for later phases. No deployment was performed.
+
 ## Phase 3 — Portfolio and contact
 
 1. Reuse the project card and existing collection for the portfolio listing, keeping all seven existing commercial projects and their URLs. Retain project detail pages and their existing descriptions, responsibilities, technologies and metadata; adjust their styling as necessary for the new tokens. Extend the schema only if an actual permitted image or needed presentation field warrants it.
@@ -77,4 +86,4 @@
 
 ## Approval gate
 
-The Product Owner authorized phase 1 and deferred new images. Further implementation follows the requested phase scope. Production deployment still requires explicit approval.
+The Product Owner authorized phases 1 and 2 and deferred new images. Further implementation follows the requested phase scope. Production deployment still requires explicit approval.

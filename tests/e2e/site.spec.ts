@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const pages = [
-  { path: '/', heading: 'Jaromir Konupka' },
+  { path: '/', heading: 'Senior Frontend Developer' },
   { path: '/portfolio/', heading: 'Portfolio' },
   { path: '/portfolio/kardef-group/', heading: 'B2B Food Supply Website' },
   { path: '/contact/', heading: 'Get in Touch' },
@@ -55,7 +55,7 @@ test('client links have sufficient contrast against their section', async ({ pag
         .map((channel) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
         .reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
       const foreground = luminance(parseColor(getComputedStyle(element).color));
-      const background = luminance(parseColor(getComputedStyle(element.closest('section')!).backgroundColor));
+      const background = luminance(parseColor(getComputedStyle(document.documentElement).backgroundColor));
       return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
     });
     expect(contrast, `${await link.innerText()} contrast`).toBeGreaterThanOrEqual(4.5);
@@ -112,15 +112,25 @@ test('contact fields show keyboard focus', async ({ page }) => {
 });
 
 
-test('reduced motion stops the continuous profile animation', async ({ page }) => {
+test('reduced motion avoids continuous homepage animation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  const animation = await page.locator('.profile-image').evaluate((element) => ({
+  const motion = await page.locator('.hero-art img').evaluate((element) => ({
     duration: getComputedStyle(element).animationDuration,
-    iterations: getComputedStyle(element).animationIterationCount,
     scroll: getComputedStyle(document.documentElement).scrollBehavior,
   }));
-  expect(parseFloat(animation.duration)).toBeLessThanOrEqual(0.001);
-  expect(animation.iterations).toBe('1');
-  expect(animation.scroll).toBe('auto');
+  expect(parseFloat(motion.duration)).toBeLessThanOrEqual(0.001);
+  expect(motion.scroll).toBe('auto');
+});
+
+test('homepage features requested projects and working calls to action', async ({ page }) => {
+  await page.goto('/');
+  const work = page.getByRole('region', { name: 'Selected Work' });
+  await expect(work.locator('h3')).toHaveText(['CZUB ↗', 'Siko ↗', 'KARDEF Group ↗']);
+  for (const [name, path] of [['CZUB', '/portfolio/czub/'], ['Siko', '/portfolio/siko/'], ['KARDEF Group', '/portfolio/kardef-group/']]) {
+    await expect(work.getByRole('link', { name })).toHaveAttribute('href', path);
+  }
+  await expect(page.getByRole('link', { name: 'View my work' })).toHaveAttribute('href', '/portfolio/');
+  await expect(page.getByRole('link', { name: 'Get in touch' })).toHaveCount(2);
+  await expect(page.getByRole('heading', { name: 'Expertise' })).toBeVisible();
 });

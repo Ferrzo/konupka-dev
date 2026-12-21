@@ -1,337 +1,154 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Article from "../components/Article.astro";
+import ProjectCard from "../components/ProjectCard.astro";
 import { Image } from "astro:assets";
-import hikeImage from "/src/assets/images/hike_image.svg";
+import hikeImage from "../assets/images/hike_image.svg";
 import { getCollection } from "astro:content";
 
 const projects = (await getCollection("portfolio")).sort((a, b) => a.data.order - b.data.order);
-const selectedProjects = projects.slice(0, 3);
-
+const selectedIds = ["czub", "siko", "kardef-group"];
+const selectedProjects = selectedIds.map((id) => {
+  const project = projects.find((entry) => entry.id === id);
+  if (!project) throw new Error(`Missing featured project: ${id}`);
+  return project;
+});
+const expertise = [
+  { icon: "◇", title: "Frontend Engineering", description: "Angular, TypeScript, Signals, RxJS, NgRx." },
+  { icon: "▱", title: "Enterprise Commerce", description: "SAP Commerce Cloud, Spartacus, B2B and B2C applications." },
+  { icon: "▦", title: "Design Systems", description: "Storybook, Design Tokens, Style Dictionary, Tailwind CSS." },
+  { icon: "⌘", title: "Modern Engineering", description: "AI-assisted development, automated testing, CI/CD, Astro." },
+];
 // Set to true when the CV download should appear on the homepage.
 const showCvDownload = false;
 ---
 
-<BaseLayout title="Jaromir Konupka | Frontend Developer" pageType="ProfilePage">
-  <div class="hero-section">
-    <div class="profile-container">
-      <Image
-        src={hikeImage}
-        alt="hiking person"
-        decoding="async"
-        loading="eager"
-        width="256"
-        height="256"
-        class="profile-image"
-        fetchpriority="high"
-      />
+<BaseLayout
+  title="Jaromir Konupka | Senior Frontend Developer"
+  description="Jaromír Konůpka is a senior frontend developer specializing in Angular, enterprise applications and design systems."
+  pageType="ProfilePage"
+>
+  <section class="hero home-section" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Jaromír Konůpka</p>
+      <h1 id="hero-title">Senior Frontend Developer</h1>
+      <p class="hero-specialties">Angular · Enterprise Applications · Design Systems</p>
+      <p class="hero-intro">I build scalable web applications, enterprise e-commerce platforms and reusable component libraries. I combine modern frontend architecture with AI-assisted development.</p>
+      <p class="availability"><span aria-hidden="true"></span>Available for freelance &amp; B2B projects</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/portfolio/">View my work <span aria-hidden="true">→</span></a>
+        <a class="button button-secondary" href="/contact/">Get in touch</a>
+      </div>
     </div>
-  </div>
+    <div class="hero-art">
+      <Image src={hikeImage} alt="" width={480} height={480} loading="eager" fetchpriority="high" decoding="async" />
+    </div>
+  </section>
 
-  <Article id="about" title="Jaromir Konupka" mainTitle={true}>
-    <p class="intro-text">
-      Hello! I'm a <strong>frontend developer</strong> specializing in Angular and TypeScript.
-      I build responsive web and mobile applications, from enterprise storefronts to
-      banking interfaces, using tools including NgRx and Ionic. I currently work for Actum Digital.
-    </p>
-
-    <p>I'm available immediately for freelance projects and B2B contracts.</p>
-    <a href="/contact/" class="btn-primary">Get in touch →</a>
-  </Article>
-  {showCvDownload && (
-    <Article id="cv" title="Curriculum Vitae">
-      <p>Download my CV for an overview of my experience and skills.</p>
-      <a href="/konupka.pdf" download class="btn-primary">Download CV (PDF) ↓</a>
-    </Article>
-  )}
-  <Article id="projects-clients" title="Projects & Clients">
-    <p>A selection of organisations whose projects I have contributed to:</p>
+  <section class="home-section clients" aria-labelledby="clients-title">
+    <h2 class="section-title" id="clients-title">Clients &amp; Companies</h2>
     <ul class="client-list">
-      {projects.map((project) => (
-        <li><a href={`/portfolio/${project.id}/`}>{project.data.company}</a></li>
-      ))}
+      {projects.map((project) => <li><a href={`/portfolio/${project.id}/`}>{project.data.company}</a></li>)}
     </ul>
-  </Article>
-  <Article id="skills" title="Skills">
-    <div class="skills-grid">
-      <div class="skill-item">
-        <img
-          width={60}
-          height={60}
-          class="skill-icon"
-          alt="logo of angular"
-          loading="eager"
-          decoding="async"
-          src="/skills/angular.svg"
-        />
-        <span class="skill-name">Angular</span>
-      </div>
-      <div class="skill-item">
-        <img
-          width={60}
-          height={60}
-          class="skill-icon"
-          alt="logo of typescript"
-          loading="eager"
-          decoding="async"
-          src="/skills/typescript.svg"
-        />
-        <span class="skill-name">TypeScript</span>
-      </div>
-      <div class="skill-item">
-        <img
-          width={60}
-          height={60}
-          class="skill-icon"
-          alt="logo of css"
-          loading="eager"
-          decoding="async"
-          src="/skills/css3.svg"
-        />
-        <span class="skill-name">CSS3</span>
-      </div>
-      <div class="skill-item">
-        <img
-          width={60}
-          height={60}
-          class="skill-icon"
-          alt="logo of html"
-          loading="eager"
-          decoding="async"
-          src="/skills/html5.svg"
-        />
-        <span class="skill-name">HTML5</span>
-      </div>
-      <div class="skill-item">
-        <img
-          width={60}
-          height={60}
-          class="skill-icon"
-          alt="logo of ngrx"
-          loading="eager"
-          decoding="async"
-          src="/skills/ngrx.svg"
-        />
-        <span class="skill-name">NgRx</span>
-      </div>
-      <div class="skill-item">
-        <img
-          width={60}
-          height={60}
-          class="skill-icon"
-          alt="logo of ionic"
-          loading="eager"
-          decoding="async"
-          src="/skills/ionic.svg"
-        />
-        <span class="skill-name">Ionic</span>
-      </div>
-      <div class="skill-item">
-        <img
-          width={60}
-          height={60}
-          class="skill-icon"
-          alt="logo of git"
-          loading="eager"
-          decoding="async"
-          src="/skills/git.svg"
-        />
-        <span class="skill-name">Git</span>
-      </div>
+  </section>
+
+  <section class="home-section work" aria-labelledby="work-title">
+    <div class="section-heading">
+      <h2 class="section-title" id="work-title">Selected Work</h2>
+      <a class="view-all" href="/portfolio/">View all projects <span aria-hidden="true">→</span></a>
     </div>
-  </Article>
-  <Article id="portfolio" title="Portfolio">
-    <div class="featured-projects">
-      {selectedProjects.map((project) => (
-        <article class="featured-project">
-          <h3><a href={`/portfolio/${project.id}/`}>{project.data.title}</a></h3>
-          <p class="project-company">{project.data.company} · {project.data.role}</p>
-          <p>{project.data.excerpt}</p>
-          <p class="project-stack">{project.data.technologies.slice(0, 4).join(" · ")}</p>
-        </article>
+    <div class="work-grid">
+      {selectedProjects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section class="home-section" aria-labelledby="expertise-title">
+    <h2 class="section-title" id="expertise-title">Expertise</h2>
+    <div class="expertise-grid">
+      {expertise.map((item) => (
+        <div class="expertise-item">
+          <span class="expertise-icon" aria-hidden="true">{item.icon}</span>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </div>
       ))}
     </div>
-    <div class="portfolio-cta">
-      <a href="/portfolio/" class="btn-primary">View all projects →</a>
+  </section>
+
+  <section class="home-section about" aria-labelledby="about-title">
+    <h2 class="section-title" id="about-title">About Me</h2>
+    <div class="about-copy">
+      <p>I'm a frontend developer focused on building maintainable, user-friendly and scalable web applications. I currently work for Actum Digital and enjoy solving complex problems and working with teams.</p>
+      <p>Outside of work, I enjoy gravel cycling, hiking, books, video games, board games and exploring new technology.</p>
     </div>
-  </Article>
-    <Article id="blogs" title="Interests">
-      <p>
-        When I’m not coding or hiking, you’ll find me diving into new
-        technologies, exploring gravel cycling trails, playing video games,
-        board games, or enjoying a good book. My goal is to continue growing as
-        a developer and to contribute to projects that make a positive impact.
-      </p>
-    </Article>
-  <style>
-    .hero-section {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 3rem 0 2rem;
-      animation: fadeIn 0.8s ease-out;
-    }
+  </section>
 
-    .profile-container {
-      position: relative;
-    }
+  {showCvDownload && (
+    <section class="home-section cv" aria-labelledby="cv-title">
+      <h2 class="section-title" id="cv-title">Curriculum Vitae</h2>
+      <p>Download my CV for an overview of my experience and skills.</p>
+      <a href="/konupka.pdf" download class="button button-primary">Download CV (PDF) ↓</a>
+    </section>
+  )}
 
-    .profile-image {
-      object-fit: cover;
-      border-radius: 50%;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-      border: 4px solid rgba(255, 255, 255, 0.8);
-      transition: transform 0.4s, box-shadow 0.4s, border-color 0.4s;
-      animation: float 3s ease-in-out infinite;
-    }
-
-    .profile-image:hover {
-      transform: scale(1.05);
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
-    }
-
-    .intro-text {
-      font-size: 1.15rem;
-      line-height: 1.9;
-    }
-
-    .intro-text strong {
-      color: var(--accent-text);
-      font-weight: 700;
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 2rem;
-      padding: 1rem;
-    }
-
-    .skill-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1rem;
-      padding: 1.5rem;
-      background: rgba(255, 255, 255, 0.5);
-      border-radius: 16px;
-      border: 1px solid var(--border-color);
-      transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s, border-color 0.3s, color 0.3s;
-      cursor: pointer;
-    }
-
-    .skill-item:hover {
-      transform: translateY(-8px) scale(1.05);
-      background: rgba(255, 255, 255, 0.8);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
-    }
-
-    .skill-icon {
-      height: 4rem;
-      width: 4rem;
-      transition: transform 0.3s ease;
-    }
-
-    .skill-item:hover .skill-icon {
-      transform: rotateY(360deg);
-    }
-
-    .skill-name {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--color);
-      text-align: center;
-    }
-
-    @media (max-width: 768px) {
-      .skills-grid {
-        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-        gap: 1.5rem;
-      }
-
-      .skill-item {
-        padding: 1rem;
-      }
-    }
-
-    .skill-item {
-      background: rgba(30, 41, 59, 0.5);
-    }
-
-    .skill-item:hover {
-      background: rgba(30, 41, 59, 0.8);
-    }
-
-    .skill-name {
-      color: var(--color);
-    }
-
-    .intro-text strong {
-      color: var(--accent-text);
-    }
-
-    .profile-image {
-      border-color: rgba(30, 41, 59, 0.8);
-    }
-
-    .client-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      padding: 0;
-      list-style: none;
-    }
-
-    .client-list a {
-      display: block;
-      padding: 0.5rem 0.75rem;
-      border: 1px solid currentColor;
-      border-radius: 0.75rem;
-      color: inherit;
-      font-weight: 600;
-    }
-
-    .featured-projects {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-      gap: 1rem;
-    }
-
-    .featured-project {
-      min-width: 0;
-      padding: 1rem;
-      border: 1px solid var(--border-color);
-      border-radius: 1rem;
-    }
-
-    .featured-project h3 { margin: 0; }
-    .featured-project h3 a { color: inherit; }
-    .featured-project p { font-size: 0.95rem; }
-    .project-company, .project-stack { font-weight: 600; }
-
-    .portfolio-cta {
-      display: flex;
-      justify-content: center;
-      margin-top: 2rem;
-    }
-
-    .btn-primary {
-      display: inline-block;
-      padding: 0.75rem 2rem;
-      background: linear-gradient(135deg, var(--primary-dark), #3730a3);
-      color: #fff;
-      font-weight: 600;
-      font-size: 1rem;
-      border-radius: 12px;
-      text-decoration: none;
-      transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s, border-color 0.3s, color 0.3s;
-      box-shadow: var(--shadow-md);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-lg);
-      background: linear-gradient(135deg, #3730a3, var(--primary-dark));
-    }
-  </style>
+  <section class="contact-cta" aria-labelledby="contact-title">
+    <div>
+      <h2 id="contact-title">Let’s work together</h2>
+      <p>Looking for a senior frontend developer for your next project?<br />I'm available immediately and open to freelance and B2B opportunities.</p>
+    </div>
+    <a class="button button-primary" href="/contact/">Get in touch <span aria-hidden="true">→</span></a>
+  </section>
 </BaseLayout>
+
+<style>
+  .home-section { padding: 0; margin: 0 0 var(--space-section); background: none; border: 0; border-radius: 0; box-shadow: none; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); padding: 2rem 0 0; }
+  .eyebrow { color: var(--color); text-transform: uppercase; letter-spacing: 0.2em; font-weight: 600; font-size: 0.75rem; margin: 0 0 1rem; }
+  .eyebrow::before, .section-title::before { content: ''; display: inline-block; vertical-align: middle; width: 1.5rem; height: 2px; margin-right: 0.75rem; background: var(--primary-color); }
+  h1 { font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 1rem; max-width: 12ch; }
+  .hero-specialties { color: var(--accent-text); font-weight: 700; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.5; margin: 0 0 0.75rem; }
+  .hero-intro { max-width: 48ch; margin: 0 0 1rem; }
+  .availability { display: flex; align-items: center; gap: 0.6rem; color: var(--color); font-weight: 600; font-size: 0.95rem; margin: 1rem 0; }
+  .availability span { width: 0.75rem; height: 0.75rem; flex: none; border-radius: 50%; background: #4ade80; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; padding: 0.65rem 1.3rem; border: 1px solid transparent; border-radius: 0.6rem; color: #fff; font-weight: 700; text-decoration: none; }
+  .button-primary { background: #4f36cf; }
+  .button-primary:hover { background: #6048df; }
+  .button-secondary { border-color: #b7c5d6; }
+  .button-secondary:hover { background: var(--surface-hover); }
+  .hero-art { display: flex; justify-content: center; }
+  .hero-art img { display: block; width: min(100%, 440px); height: auto; border-radius: 50%; }
+  .section-title { display: block; font-size: 1.3rem; line-height: 1.4; margin: 0 0 1.5rem; }
+  .section-title::after, .contact-cta h2::after { display: none; }
+  .clients { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; }
+  .clients .section-title { margin: 0; }
+  .client-list { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 1.25rem; padding: 0; margin: 0; list-style: none; }
+  .client-list a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color); font-weight: 700; text-decoration-color: var(--border-color); text-underline-offset: 0.25em; }
+  .client-list a:hover { color: var(--accent-text); }
+  .section-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem 1rem; }
+  .view-all { color: var(--accent-text); font-weight: 600; }
+  .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .expertise-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+  .expertise-item { border-left: 1px solid var(--border-color); padding-left: 1rem; }
+  .expertise-icon { display: block; color: var(--primary-color); font-size: 2rem; line-height: 1; margin-bottom: 0.6rem; }
+  .expertise-item h3 { margin: 0; font-size: 1rem; line-height: 1.4; }
+  .expertise-item p { font-size: 0.9rem; line-height: 1.55; margin: 0.5rem 0 0; }
+  .about { position: relative; isolation: isolate; min-height: 220px; padding-bottom: 2rem; }
+  .about::before { content: ''; position: absolute; z-index: -1; inset: 0; background: url('/landscape-silhouette.svg') center bottom / cover no-repeat; opacity: 0.4; pointer-events: none; }
+  .about-copy { max-width: 75ch; }
+  .about-copy p { margin: 0 0 0.75rem; }
+  .contact-cta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.25rem; padding: clamp(1.25rem, 3vw, 2rem); margin: 0 0 var(--space-section); }
+  .contact-cta h2 { display: block; font-size: 1.5rem; margin: 0; }
+  .contact-cta p { margin: 0.3rem 0 0; font-size: 0.95rem; line-height: 1.6; }
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-art img { width: min(100%, 320px); }
+    .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .expertise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .hero { padding-top: 1rem; }
+    .about::before { background-size: auto 200px; }
+    .work-grid { grid-template-columns: 1fr; }
+    .expertise-grid { gap: 1.5rem 1rem; }
+  }
+</style>
