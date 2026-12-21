@@ -14,14 +14,18 @@ const logos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/l
 const imagePath = `/src/assets/images/logos/${project.data.logoId}`;
 if (!logos[imagePath]) throw new Error(`Missing project logo: ${imagePath}`);
 const logo = (await logos[imagePath]()).default;
+const screenshots = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/screenshots/*.{jpeg,jpg,png,webp}');
+const screenshotPath = project.data.screenshotId && `/src/assets/images/screenshots/${project.data.screenshotId}`;
+if (screenshotPath && !screenshots[screenshotPath]) throw new Error(`Missing project screenshot: ${screenshotPath}`);
+const screenshot = screenshotPath ? (await screenshots[screenshotPath]()).default : undefined;
 ---
 
 <article class="project-card">
-  <div class="project-image">
-    <Image src={logo} alt="" width={320} loading="lazy" decoding="async" />
+  <div class:list={["project-image", { "has-screenshot": screenshot }]}>
+    <Image src={screenshot ?? logo} alt="" width={640} loading="lazy" decoding="async" />
   </div>
   <div class="project-body">
-    <Heading class="project-heading"><a href={`/portfolio/${project.id}/`}>{project.data.company}<span aria-hidden="true"> ↗</span></a></Heading>
+    <Heading class="project-heading"><a href={`/portfolio/${project.id}/`}>{project.data.company}<span aria-hidden="true"> →</span></a></Heading>
     <p class="project-type">{project.data.title}</p>
     <p class="project-excerpt">{project.data.excerpt}</p>
     <ul class="project-tags" aria-label="Technologies">
@@ -31,10 +35,12 @@ const logo = (await logos[imagePath]()).default;
 </article>
 
 <style>
-  .project-card { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 0.75rem; overflow: hidden; min-width: 0; }
+  .project-card { display: flex; flex-direction: column; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 0.75rem; overflow: hidden; min-width: 0; }
   .project-image { display: flex; align-items: center; justify-content: center; height: 128px; padding: 1.5rem; background: #1b2b3e; border-bottom: 1px solid var(--border-color); }
   .project-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
-  .project-body { display: flex; flex-direction: column; padding: 1.1rem; }
+  .project-image.has-screenshot { padding: 0; }
+  .project-image.has-screenshot img { object-fit: cover; }
+  .project-body { display: flex; flex-direction: column; flex: 1; padding: 1.1rem; }
   .project-heading { display: block; margin: 0; font-size: 1.15rem; line-height: 1.4; }
   .project-heading::after { display: none; }
   .project-heading a { display: flex; justify-content: space-between; gap: 0.5rem; color: var(--color); text-decoration: none; }

@@ -7,7 +7,7 @@ This repository is Jaromír Konůpka's personal portfolio. Keep changes consiste
 - Astro 7 with TypeScript in strict mode, Astro components, Markdown content collections, and plain CSS. The Node requirement in `package.json` is 22.23.4 or newer; Netlify is configured to build with Node 24. Use npm and the committed lockfile.
 - `src/pages/` defines routes; `src/layouts/BaseLayout.astro` supplies shared metadata, header, and footer; `src/components/` contains reusable components. Shared styling lives in `src/styles/global.css`, with component styles alongside markup.
 - Portfolio entries live in `src/content/portfolio/` and are validated by `src/content.config.ts`. Their logos live in `src/assets/images/logos/` and are processed with `astro:assets`.
-- `public/` contains files served at the site root without Astro asset processing. The CV is `public/konupka.pdf`; its homepage section is disabled by the `showCvDownload` flag in `src/pages/index.astro`. A file in `public/` is accessible by URL even when no link is shown.
+- `public/` contains files served at the site root without Astro asset processing. The existing CV file is `public/konupka.pdf`; the optional About Me download link is disabled by `cvDownloadUrl` in `src/data/profile.ts` until an English PDF is verified and approved. A file in `public/` is accessible by URL even when no link is shown.
 - `astro.config.mjs` configures the Netlify adapter, server output, canonical site URL, trailing slashes, and sitemap. Individual pages may opt into prerendering. `netlify.toml` sets the deployment build command and output directory.
 
 ## Working conventions

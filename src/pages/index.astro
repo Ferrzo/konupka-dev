@@ -1,25 +1,33 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import HeroArtwork from "../components/HeroArtwork.astro";
+import LineIcon from "../components/LineIcon.astro";
+import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
-import hikeImage from "../assets/images/hike_image.svg";
+import hikeImage from "../assets/images/hike_image-optimized.webp";
 import { getCollection } from "astro:content";
+import { availability, cvDownloadUrl, featuredProjectIds } from "../data/profile";
 
 const projects = (await getCollection("portfolio")).sort((a, b) => a.data.order - b.data.order);
-const selectedIds = ["czub", "siko", "kardef-group"];
-const selectedProjects = selectedIds.map((id) => {
+const selectedProjects = featuredProjectIds.map((id) => {
   const project = projects.find((entry) => entry.id === id);
   if (!project) throw new Error(`Missing featured project: ${id}`);
   return project;
 });
+// Only use transparent marks that remain recognizable when rendered in one color.
+const monochromeLogoIds = new Set(["czub", "cohora", "atos"]);
+const logos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/logos/*.{jpeg,jpg,png,svg,webp}');
+const clients = await Promise.all(projects.map(async (project) => {
+  const path = `/src/assets/images/logos/${project.data.logoId}`;
+  return { project, logo: monochromeLogoIds.has(project.id) && logos[path] ? (await logos[path]()).default : undefined };
+}));
 const expertise = [
-  { icon: "◇", title: "Frontend Engineering", description: "Angular, TypeScript, Signals, RxJS, NgRx." },
-  { icon: "▱", title: "Enterprise Commerce", description: "SAP Commerce Cloud, Spartacus, B2B and B2C applications." },
-  { icon: "▦", title: "Design Systems", description: "Storybook, Design Tokens, Style Dictionary, Tailwind CSS." },
-  { icon: "⌘", title: "Modern Engineering", description: "AI-assisted development, automated testing, CI/CD, Astro." },
-];
-// Set to true when the CV download should appear on the homepage.
-const showCvDownload = false;
+  { icon: "code", title: "Frontend Engineering", description: "Angular, TypeScript, Signals, RxJS, NgRx." },
+  { icon: "layers", title: "Enterprise Commerce", description: "SAP Commerce Cloud, Spartacus, B2B and B2C applications." },
+  { icon: "grid", title: "Design Systems", description: "Storybook, Design Tokens, Style Dictionary, Tailwind CSS." },
+  { icon: "terminal", title: "Modern Engineering", description: "AI-assisted development, automated testing, CI/CD, Astro." },
+] as const;
 ---
 
 <BaseLayout
@@ -33,21 +41,24 @@ const showCvDownload = false;
       <h1 id="hero-title">Senior Frontend Developer</h1>
       <p class="hero-specialties">Angular · Enterprise Applications · Design Systems</p>
       <p class="hero-intro">I build scalable web applications, enterprise e-commerce platforms and reusable component libraries. I combine modern frontend architecture with AI-assisted development.</p>
-      <p class="availability"><span aria-hidden="true"></span>Available for freelance &amp; B2B projects</p>
+      <p class="availability"><span aria-hidden="true"></span>{availability}</p>
       <div class="hero-actions">
         <a class="button button-primary" href="/portfolio/">View my work <span aria-hidden="true">→</span></a>
         <a class="button button-secondary" href="/contact/">Get in touch</a>
       </div>
     </div>
-    <div class="hero-art">
-      <Image src={hikeImage} alt="" width={480} height={480} loading="eager" fetchpriority="high" decoding="async" />
-    </div>
+    <!-- Supply portrait and portraitAlt when an approved photograph is available. -->
+    <HeroArtwork />
   </section>
 
   <section class="home-section clients" aria-labelledby="clients-title">
     <h2 class="section-title" id="clients-title">Clients &amp; Companies</h2>
     <ul class="client-list">
-      {projects.map((project) => <li><a href={`/portfolio/${project.id}/`}>{project.data.company}</a></li>)}
+      {clients.map(({ project, logo }) => (
+        <li><a href={`/portfolio/${project.id}/`} aria-label={project.data.company}>
+          {logo ? <Image src={logo} alt="" width={150} loading="lazy" decoding="async" /> : project.data.company}
+        </a></li>
+      ))}
     </ul>
   </section>
 
@@ -66,7 +77,7 @@ const showCvDownload = false;
     <div class="expertise-grid">
       {expertise.map((item) => (
         <div class="expertise-item">
-          <span class="expertise-icon" aria-hidden="true">{item.icon}</span>
+          <span class="expertise-icon"><LineIcon name={item.icon} /></span>
           <h3>{item.title}</h3>
           <p>{item.description}</p>
         </div>
@@ -76,24 +87,23 @@ const showCvDownload = false;
 
   <section class="home-section about" aria-labelledby="about-title">
     <h2 class="section-title" id="about-title">About Me</h2>
-    <div class="about-copy">
+    <div class="about-content">
+      <Image class="about-art" src={hikeImage} alt="" width={220} height={220} loading="lazy" decoding="async" />
+      <div class="about-copy">
       <p>I'm a frontend developer focused on building maintainable, user-friendly and scalable web applications. I currently work for Actum Digital and enjoy solving complex problems and working with teams.</p>
       <p>Outside of work, I enjoy gravel cycling, hiking, books, video games, board games and exploring new technology.</p>
+      {cvDownloadUrl && <a class="cv-link" href={cvDownloadUrl} download>Download CV (PDF) ↓</a>}
+      </div>
     </div>
   </section>
 
-  {showCvDownload && (
-    <section class="home-section cv" aria-labelledby="cv-title">
-      <h2 class="section-title" id="cv-title">Curriculum Vitae</h2>
-      <p>Download my CV for an overview of my experience and skills.</p>
-      <a href="/konupka.pdf" download class="button button-primary">Download CV (PDF) ↓</a>
-    </section>
-  )}
-
   <section class="contact-cta" aria-labelledby="contact-title">
-    <div>
+    <div class="contact-cta-copy">
+      <span class="contact-icon"><LineIcon name="mail" /></span>
+      <div>
       <h2 id="contact-title">Let’s work together</h2>
-      <p>Looking for a senior frontend developer for your next project?<br />I'm available immediately and open to freelance and B2B opportunities.</p>
+      <p>Looking for a senior frontend developer for your next project?<br />{availability}</p>
+      </div>
     </div>
     <a class="button button-primary" href="/contact/">Get in touch <span aria-hidden="true">→</span></a>
   </section>
@@ -115,8 +125,6 @@ const showCvDownload = false;
   .button-primary:hover { background: #6048df; }
   .button-secondary { border-color: #b7c5d6; }
   .button-secondary:hover { background: var(--surface-hover); }
-  .hero-art { display: flex; justify-content: center; }
-  .hero-art img { display: block; width: min(100%, 440px); height: auto; border-radius: 50%; }
   .section-title { display: block; font-size: 1.3rem; line-height: 1.4; margin: 0 0 1.5rem; }
   .section-title::after, .contact-cta h2::after { display: none; }
   .clients { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; }
@@ -124,31 +132,39 @@ const showCvDownload = false;
   .client-list { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 1.25rem; padding: 0; margin: 0; list-style: none; }
   .client-list a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color); font-weight: 700; text-decoration-color: var(--border-color); text-underline-offset: 0.25em; }
   .client-list a:hover { color: var(--accent-text); }
+  .client-list img { display: block; width: 88px; height: 24px; object-fit: contain; filter: brightness(0) invert(1); }
   .section-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 1.5rem; }
   .section-heading .section-title { margin: 0; }
   .view-all { color: var(--accent-text); font-weight: 600; }
   .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
   .expertise-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
   .expertise-item { border-left: 1px solid var(--border-color); padding-left: 1rem; }
-  .expertise-icon { display: block; color: var(--primary-color); font-size: 2rem; line-height: 1; margin-bottom: 0.6rem; }
+  .expertise-icon { display: block; margin-bottom: 0.6rem; }
   .expertise-item h3 { margin: 0; font-size: 1rem; line-height: 1.4; }
   .expertise-item p { font-size: 0.9rem; line-height: 1.55; margin: 0.5rem 0 0; }
-  .about { position: relative; isolation: isolate; min-height: 220px; padding-bottom: 2rem; }
-  .about::before { content: ''; position: absolute; z-index: -1; inset: 0; background: url('/landscape-silhouette.svg') center bottom / cover no-repeat; opacity: 0.4; pointer-events: none; }
+  .about { position: relative; isolation: isolate; padding-bottom: 1rem; }
+  .about::before { content: ''; position: absolute; z-index: -1; inset: 0; background: url('/landscape-silhouette.svg') center bottom / 100% auto no-repeat; opacity: 0.3; pointer-events: none; }
+  .about-content { display: flex; align-items: center; gap: clamp(1.5rem, 4vw, 3rem); }
+  .about-art { display: block; flex: none; width: 200px; height: 200px; object-fit: cover; border-radius: 50%; }
   .about-copy { max-width: 75ch; }
   .about-copy p { margin: 0 0 0.75rem; }
+  .cv-link { color: var(--accent-text); text-underline-offset: 0.2em; }
   .contact-cta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.25rem; padding: clamp(1.25rem, 3vw, 2rem); margin: 0 0 var(--space-section); }
+  .contact-cta-copy { display: flex; align-items: center; gap: 1.25rem; }
+  .contact-icon { display: grid; place-items: center; width: 56px; height: 56px; flex: none; border-radius: 0.75rem; background: rgb(167 139 250 / 0.12); }
   .contact-cta h2 { display: block; font-size: 1.5rem; margin: 0; }
   .contact-cta p { margin: 0.3rem 0 0; font-size: 0.95rem; line-height: 1.6; }
   @media (max-width: 768px) {
     .hero { grid-template-columns: 1fr; gap: 2rem; }
-    .hero-art img { width: min(100%, 320px); }
     .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .expertise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 520px) {
     .hero { padding-top: 1rem; }
     .about::before { background-size: auto 200px; }
+    .about-content { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+    .about-art { width: 180px; height: 180px; align-self: center; }
+    .contact-cta-copy { align-items: flex-start; gap: 1rem; }
     .work-grid { grid-template-columns: 1fr; }
     .expertise-grid { gap: 1.5rem 1rem; }
   }

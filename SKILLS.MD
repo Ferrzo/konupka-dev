@@ -13,13 +13,14 @@ This is a repository reference for common tasks, not an automatically installed 
 
 - Add a Markdown entry in `src/content/portfolio/` following `src/content.config.ts`. Its filename becomes the project ID and route slug; `order` controls listing order.
 - Add the referenced `logoId` file to `src/assets/images/logos/`, using a format supported by the relevant image glob. Use `astro:assets` for source assets and provide appropriate alt text.
-- Check the portfolio listing, detail page and homepage. The homepage project strip and featured cards use the same collection, ordered by `order`.
+- Optional project card screenshots belong in `src/assets/images/screenshots/`; set `screenshotId` to the image filename in the entry. Cards fall back to the existing logo when omitted. Use only approved images.
+- Check the portfolio listing, detail page and homepage. The client strip follows `order`; featured cards use the explicitly selected IDs.
 
 ## Metadata, sitemap, and public files
 
 - Shared SEO and social metadata are in `src/layouts/BaseLayout.astro`; site and sitemap settings are in `astro.config.mjs`. Keep canonical URLs, sitemap, `public/robots.txt`, and structured data aligned when changing the production domain.
 - The contact success page is intentionally `noindex` and filtered from the sitemap. Review generated HTML and sitemap after changes.
-- Files in `public/` are deployed at root-relative URLs. To enable the prepared CV section, set `showCvDownload` in `src/pages/index.astro` to `true`; replacing the PDF does not require changing the link if its filename stays the same.
+- Files in `public/` are deployed at root-relative URLs. The About Me CV link is disabled by `cvDownloadUrl` in `src/data/profile.ts`. Set it only after an English PDF is verified and approved for publication. `public/konupka.pdf` remains directly accessible regardless of that setting.
 
 ## Netlify and checks
 

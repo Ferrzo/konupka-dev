@@ -1,16 +1,17 @@
 ---
 export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { availability } from '../data/profile';
 ---
 
 <BaseLayout
   pageType="ContactPage"
   title="Contact | Jaromir Konupka"
-  description="Get in touch with Jaromír Konůpka, an Angular frontend developer."
+  description="Get in touch with Jaromír Konůpka, a senior frontend developer specializing in Angular and enterprise applications."
 >
   <div class="page-header">
     <h1>Get in Touch</h1>
-    <p class="subtitle">Available immediately for freelance projects and B2B contracts. Have a project in mind? I'd love to hear from you.</p>
+    <p class="subtitle">{availability} Have a project in mind? I'd love to hear from you.</p>
   </div>
 
   <section class="contact-section">
@@ -84,19 +85,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <ul class="contact-links">
           <li>
             <a href="mailto:jaromir@konupka.dev" class="contact-link">
-              <span class="link-icon">✉</span>
+              <span class="link-icon" aria-hidden="true"><img src="/mail-white.svg" alt="" width="20" height="20" /></span>
               <span>jaromir@konupka.dev</span>
             </a>
           </li>
           <li>
             <a href="https://www.linkedin.com/in/jaromirkonupka/" target="_blank" rel="noopener noreferrer" class="contact-link">
-              <span class="link-icon">in</span>
+              <span class="link-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.97V9.21h2.96v9.54ZM6.45 7.9a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.3 10.85H15.8v-4.64c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.72H9.5V9.21h2.84v1.3h.04c.4-.75 1.36-1.55 2.8-1.55 3 0 3.56 1.98 3.56 4.55v5.24Z" /></svg></span>
               <span>LinkedIn</span>
             </a>
           </li>
           <li>
             <a href="https://github.com/ferrzo" target="_blank" rel="noopener noreferrer" class="contact-link">
-              <span class="link-icon">&#123;&#125;</span>
+              <span class="link-icon" aria-hidden="true"><img src="/github-mark-white.svg" alt="" width="20" height="20" /></span>
               <span>GitHub</span>
             </a>
           </li>
@@ -140,9 +141,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     color: var(--color);
   }
   textarea { resize: vertical; }
-  input::placeholder, textarea::placeholder { color: var(--color-secondary); opacity: 1; }
+  input::placeholder, textarea::placeholder { color: #aabbd0; opacity: 1; }
   .checkbox-label { display: flex; align-items: flex-start; gap: 0.75rem; color: var(--color-secondary); line-height: 1.5; cursor: pointer; }
-  .checkbox-label input { width: 1.5rem; height: 1.5rem; flex-shrink: 0; margin: 0.2rem 0 0; accent-color: var(--primary-color); }
+  .checkbox-label input { color-scheme: dark; width: 1.5rem; height: 1.5rem; flex-shrink: 0; margin: 0.2rem 0 0; accent-color: var(--primary-color); }
   .checkbox-label a { color: var(--accent-text); text-underline-offset: 2px; }
   .submit-btn {
     align-self: flex-start;
@@ -163,6 +164,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .contact-link { display: flex; align-items: center; gap: 0.75rem; min-height: 48px; color: var(--color); text-decoration: none; overflow-wrap: anywhere; }
   .contact-link:hover { color: var(--accent-text); text-decoration: underline; }
   .link-icon { display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 0.5rem; background: var(--surface-hover); color: var(--accent-text); font-weight: 700; }
+  @media (max-width: 520px) { .page-header { padding-top: 1.25rem; } }
   @media (max-width: 768px) {
     .contact-section { grid-template-columns: 1fr; }
     .submit-btn { width: 100%; }

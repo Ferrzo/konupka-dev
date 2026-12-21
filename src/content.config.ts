@@ -12,6 +12,7 @@ const portfolio = defineCollection({
     title: z.string(),
     company: z.string(),
     logoId: z.string(),
+    screenshotId: z.string().regex(/^[\w.-]+$/).optional(),
     role: z.string(),
     year: z.string(),
     technologies: z.array(z.string()),

@@ -133,7 +133,7 @@ test('reduced motion avoids continuous homepage animation', async ({ page }) => 
 test('homepage features requested projects and working calls to action', async ({ page }) => {
   await page.goto('/');
   const work = page.getByRole('region', { name: 'Selected Work' });
-  await expect(work.locator('h3')).toHaveText(['CZUB ↗', 'Siko ↗', 'KARDEF Group ↗']);
+  await expect(work.locator('h3')).toHaveText(['CZUB →', 'Siko →', 'KARDEF Group →']);
   for (const [name, path] of [['CZUB', '/portfolio/czub/'], ['Siko', '/portfolio/siko/'], ['KARDEF Group', '/portfolio/kardef-group/']]) {
     await expect(work.getByRole('link', { name })).toHaveAttribute('href', path);
   }
@@ -179,4 +179,28 @@ test('long project website links remain visible on narrow screens', async ({ pag
     expect(left).toBeGreaterThanOrEqual(0);
     expect(right).toBeLessThanOrEqual(320);
   }
+});
+
+test('homepage client marks retain accessible project links and project tags align', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  for (const [name, path] of [['CZUB', '/portfolio/czub/'], ['Cohora', '/portfolio/cohora/'], ['Atos', '/portfolio/atos/'], ['Siko', '/portfolio/siko/']]) {
+    await expect(page.getByRole('link', { name, exact: true }).first()).toHaveAttribute('href', path);
+  }
+  await expect(page.locator('.client-list img')).toHaveCount(3);
+  const bottoms = await page.locator('.work-grid .project-tags').evaluateAll((tags) => tags.map((tag) => tag.getBoundingClientRect().bottom));
+  expect(Math.max(...bottoms) - Math.min(...bottoms)).toBeLessThanOrEqual(1);
+});
+
+test('portfolio leads with featured commercial projects and the CV stays hidden', async ({ page }) => {
+  await page.goto('/portfolio/');
+  await expect(page.locator('.projects-grid article h2').allTextContents()).resolves.toEqual([
+    'CZUB →', 'Siko →', 'KARDEF Group →', 'Cohora →', 'Nedbank →', 'BookTickets →', 'Atos →',
+  ]);
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: /Download CV/ })).toHaveCount(0);
+  const availability = 'Available immediately for freelance projects and B2B contracts.';
+  await expect(page.getByText(availability, { exact: true }).first()).toBeVisible();
+  await page.goto('/contact/');
+  await expect(page.getByText(availability, { exact: false })).toBeVisible();
 });

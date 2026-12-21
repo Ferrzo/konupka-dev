@@ -3,18 +3,25 @@ export const prerender = true;
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import { featuredProjectIds } from '../../data/profile';
 
-const projects = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('portfolio')).sort((a, b) => {
+  const rank = (id: string) => {
+    const index = featuredProjectIds.findIndex((featured) => featured === id);
+    return index < 0 ? featuredProjectIds.length : index;
+  };
+  return rank(a.id) - rank(b.id) || a.data.order - b.data.order;
+});
 ---
 
 <BaseLayout
   pageType="CollectionPage"
   title="Portfolio | Jaromir Konupka"
-  description="Projects and clients I've worked with as a frontend developer — Angular, Ionic, TypeScript and more."
+  description="Commercial projects contributed to by senior frontend developer Jaromír Konůpka, including enterprise e-commerce, banking and web platforms."
 >
   <div class="page-header">
     <h1>Portfolio</h1>
-    <p>Projects I've had the pleasure to work on.</p>
+    <p>A selection of commercial projects I've contributed to, from enterprise e-commerce and banking applications to modern web platforms.</p>
   </div>
 
   <div class="projects-grid">
@@ -26,6 +33,7 @@ const projects = (await getCollection('portfolio')).sort((a, b) => a.data.order 
   .page-header { padding: clamp(2rem, 5vw, 4rem) 0 1.5rem; }
   .page-header h1 { margin: 0 0 0.5rem; }
   .page-header p { margin: 0; }
+  @media (max-width: 520px) { .page-header { padding-top: 1.25rem; } }
   .projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
