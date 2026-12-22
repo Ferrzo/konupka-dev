@@ -55,7 +55,7 @@ test('structured data describes the page and links the homepage to its person pr
         '@type': 'Person',
         '@id': profile.mainEntity['@id'],
         name: 'Jaromír Konůpka',
-        jobTitle: 'Senior Frontend Developer',
+        jobTitle: 'Senior Angular Frontend Developer',
       }));
     } else {
       expect(graph).toHaveLength(1);
